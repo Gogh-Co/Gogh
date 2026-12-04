@@ -1,0 +1,27 @@
+---
+name: 'One Light Warmer'
+author: 'navarasu (https://github.com/navarasu/onedark.nvim)'
+variant: 'light'
+
+color_01: '#D8CEBA'    # Black (Host)
+color_02: '#D0564A'    # Red (Syntax string)
+color_03: '#50954F'    # Green (Command)
+color_04: '#8B6115'    # Yellow (Command second)
+color_05: '#4071DB'    # Blue (Path)
+color_06: '#962B94'    # Magenta (Syntax var)
+color_07: '#1B7AAB'    # Cyan (Prompt)
+color_08: '#807C79'    # White
+
+color_09: '#9F9A97'    # Bright Black
+color_10: '#D0564A'    # Bright Red (Command error)
+color_11: '#50954F'    # Bright Green (Exec)
+color_12: '#8B6115'    # Bright Yellow
+color_13: '#4071DB'    # Bright Blue (Folder)
+color_14: '#962B94'    # Bright Magenta
+color_15: '#1B7AAB'    # Bright Cyan
+color_16: '#3A342F'    # Bright White
+
+background: '#F6ECD7'  # Background
+foreground: '#3A342F'  # Foreground (Text)
+
+cursor: '#3A342F'      # Cursor

@@ -1,0 +1,27 @@
+---
+name: 'One Light Darker'
+author: 'navarasu (https://github.com/navarasu/onedark.nvim)'
+variant: 'light'
+
+color_01: '#CFCFCF'    # Black (Host)
+color_02: '#D94C40'    # Red (Syntax string)
+color_03: '#479846'    # Green (Command)
+color_04: '#8F5F00'    # Yellow (Command second)
+color_05: '#376EE8'    # Blue (Path)
+color_06: '#9C189A'    # Magenta (Syntax var)
+color_07: '#007BB2'    # Cyan (Prompt)
+color_08: '#7A7D82'    # White
+
+color_09: '#999BA1'    # Bright Black
+color_10: '#D94C40'    # Bright Red (Command error)
+color_11: '#479846'    # Bright Green (Exec)
+color_12: '#8F5F00'    # Bright Yellow
+color_13: '#376EE8'    # Bright Blue (Folder)
+color_14: '#9C189A'    # Bright Magenta
+color_15: '#007BB2'    # Bright Cyan
+color_16: '#31353D'    # Bright White
+
+background: '#EDEDED'  # Background
+foreground: '#31353D'  # Foreground (Text)
+
+cursor: '#31353D'      # Cursor

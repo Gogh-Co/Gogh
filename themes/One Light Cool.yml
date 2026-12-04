@@ -1,0 +1,27 @@
+---
+name: 'One Light Cool'
+author: 'navarasu (https://github.com/navarasu/onedark.nvim)'
+variant: 'light'
+
+color_01: '#D8DCE4'    # Black (Host)
+color_02: '#ED4B3F'    # Red (Syntax string)
+color_03: '#45A345'    # Green (Command)
+color_04: '#9C6600'    # Yellow (Command second)
+color_05: '#3775FF'    # Blue (Path)
+color_06: '#AC09AB'    # Magenta (Syntax var)
+color_07: '#0084C4'    # Cyan (Prompt)
+color_08: '#7D838E'    # White
+
+color_09: '#9CA2AD'    # Bright Black
+color_10: '#ED4B3F'    # Bright Red (Command error)
+color_11: '#45A345'    # Bright Green (Exec)
+color_12: '#9C6600'    # Bright Yellow
+color_13: '#3775FF'    # Bright Blue (Folder)
+color_14: '#AC09AB'    # Bright Magenta
+color_15: '#0084C4'    # Bright Cyan
+color_16: '#323B4A'    # Bright White
+
+background: '#F6FAFF'  # Background
+foreground: '#323B4A'  # Foreground (Text)
+
+cursor: '#323B4A'      # Cursor

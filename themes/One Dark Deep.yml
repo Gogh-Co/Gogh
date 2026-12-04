@@ -1,0 +1,27 @@
+---
+name: 'One Dark Deep'
+author: 'navarasu (https://github.com/navarasu/onedark.nvim)'
+variant: 'dark'
+
+color_01: '#0C0E15'    # Black (Host)
+color_02: '#F65866'    # Red (Syntax string)
+color_03: '#8BCD5B'    # Green (Command)
+color_04: '#EFBD5D'    # Yellow (Command second)
+color_05: '#41A7FC'    # Blue (Path)
+color_06: '#C75AE8'    # Magenta (Syntax var)
+color_07: '#34BFD0'    # Cyan (Prompt)
+color_08: '#93A4C3'    # White
+
+color_09: '#455574'    # Bright Black
+color_10: '#F65866'    # Bright Red (Command error)
+color_11: '#8BCD5B'    # Bright Green (Exec)
+color_12: '#EFBD5D'    # Bright Yellow
+color_13: '#41A7FC'    # Bright Blue (Folder)
+color_14: '#C75AE8'    # Bright Magenta
+color_15: '#34BFD0'    # Bright Cyan
+color_16: '#93A4C3'    # Bright White
+
+background: '#1A212E'  # Background
+foreground: '#93A4C3'  # Foreground (Text)
+
+cursor: '#93A4C3'      # Cursor
