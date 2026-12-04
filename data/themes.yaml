@@ -20746,6 +20746,84 @@
   cursor: '#5C6370'
   hash: 5869c1b10c53f7023b01785483c408016bd1eb9f975c1b0fa5f42fd99ebab1da
   hash_bg: e225b1b29db7c63c116cd56c8f94f3d3c3350b30af7588906b63e4d6075d315b
+- name: One Dark Classic
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: dark
+  color_01: '#181A1F'
+  color_02: '#E86671'
+  color_03: '#98C379'
+  color_04: '#E5C07B'
+  color_05: '#61AFEF'
+  color_06: '#C678DD'
+  color_07: '#56B6C2'
+  color_08: '#ABB2BF'
+  color_09: '#5C6370'
+  color_10: '#E86671'
+  color_11: '#98C379'
+  color_12: '#E5C07B'
+  color_13: '#61AFEF'
+  color_14: '#C678DD'
+  color_15: '#56B6C2'
+  color_16: '#ABB2BF'
+  background: '#282C34'
+  foreground: '#ABB2BF'
+  cursor: '#ABB2BF'
+  hash: 53ce022c2b20226221e081d1d010f30626fc5ec275426c30dd077beb3def2d27
+  hash_bg: 5e8eab6831045b60ca66d1dee977bb724c2cab9963110788954ed06cf9366b15
+- name: One Dark Cool
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: dark
+  color_01: '#151820'
+  color_02: '#EF5F6B'
+  color_03: '#97CA72'
+  color_04: '#EBC275'
+  color_05: '#5AB0F6'
+  color_06: '#CA72E4'
+  color_07: '#4DBDCB'
+  color_08: '#A5B0C5'
+  color_09: '#546178'
+  color_10: '#EF5F6B'
+  color_11: '#97CA72'
+  color_12: '#EBC275'
+  color_13: '#5AB0F6'
+  color_14: '#CA72E4'
+  color_15: '#4DBDCB'
+  color_16: '#A5B0C5'
+  background: '#242B38'
+  foreground: '#A5B0C5'
+  cursor: '#A5B0C5'
+  hash: d29a2223f08f5870ee46f5a99fa80495432303d86a84646845eda857c9169f7d
+  hash_bg: c8a62346be378ec5bc869f15624a20298c8cd315f973098306aa8f49bea419d4
+- name: One Dark Deep
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: dark
+  color_01: '#0C0E15'
+  color_02: '#F65866'
+  color_03: '#8BCD5B'
+  color_04: '#EFBD5D'
+  color_05: '#41A7FC'
+  color_06: '#C75AE8'
+  color_07: '#34BFD0'
+  color_08: '#93A4C3'
+  color_09: '#455574'
+  color_10: '#F65866'
+  color_11: '#8BCD5B'
+  color_12: '#EFBD5D'
+  color_13: '#41A7FC'
+  color_14: '#C75AE8'
+  color_15: '#34BFD0'
+  color_16: '#93A4C3'
+  background: '#1A212E'
+  foreground: '#93A4C3'
+  cursor: '#93A4C3'
+  hash: 0d3421c9020e4891551f74a4518e9af628d5b56d9ecfd6e2309937c905984211
+  hash_bg: 20276ade205f330f8a627122ec9fbc187dd2def09b96d5a22ab0fe01dfd7ed8c
 - name: One Dark Pro
   author: VictorPL (https://github.com/VictorPLopes)
   author_name: VictorPL
@@ -20798,6 +20876,84 @@
   cursor: '#E6E6E6'
   hash: d68a6ee92fdff03f45b0b86e4a04c91ebb290b3e07ea307a6d266e5175529b2f
   hash_bg: 91371d133c12ef26a7acd2e38ff83ac117890dc1adbdb4a414afd7f84e1df1ab
+- name: One Dark Warm
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: dark
+  color_01: '#191A1C'
+  color_02: '#E16D77'
+  color_03: '#99BC80'
+  color_04: '#DFBE81'
+  color_05: '#68AEE8'
+  color_06: '#C27FD7'
+  color_07: '#5FAFB9'
+  color_08: '#B1B4B9'
+  color_09: '#646568'
+  color_10: '#E16D77'
+  color_11: '#99BC80'
+  color_12: '#DFBE81'
+  color_13: '#68AEE8'
+  color_14: '#C27FD7'
+  color_15: '#5FAFB9'
+  color_16: '#B1B4B9'
+  background: '#2C2D30'
+  foreground: '#B1B4B9'
+  cursor: '#B1B4B9'
+  hash: cf108a6771e67f739fa354d7df2c4845f8f4f3d36edcfb24f545c1bfa76b16e9
+  hash_bg: 0d14088696e325611326548db8a35a70ca1717d05f4a7c4cd9f8bcc571fcb79f
+- name: One Dark Warmer
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: dark
+  color_01: '#101012'
+  color_02: '#DE5D68'
+  color_03: '#8FB573'
+  color_04: '#DBB671'
+  color_05: '#57A5E5'
+  color_06: '#BB70D2'
+  color_07: '#51A8B3'
+  color_08: '#A7AAB0'
+  color_09: '#5A5B5E'
+  color_10: '#DE5D68'
+  color_11: '#8FB573'
+  color_12: '#DBB671'
+  color_13: '#57A5E5'
+  color_14: '#BB70D2'
+  color_15: '#51A8B3'
+  color_16: '#A7AAB0'
+  background: '#232326'
+  foreground: '#A7AAB0'
+  cursor: '#A7AAB0'
+  hash: ddf8d3ba3fa7b23483324163469a945829873cb3c5dccdb078c158579cb4adcf
+  hash_bg: eef1eb02329366340bb8396af556ccedcd1dadb8fbf424ed23469316f77a3d58
+- name: One Darker
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: dark
+  color_01: '#0E1013'
+  color_02: '#E55561'
+  color_03: '#8EBD6B'
+  color_04: '#E2B86B'
+  color_05: '#4FA6ED'
+  color_06: '#BF68D9'
+  color_07: '#48B0BD'
+  color_08: '#A0A8B7'
+  color_09: '#535965'
+  color_10: '#E55561'
+  color_11: '#8EBD6B'
+  color_12: '#E2B86B'
+  color_13: '#4FA6ED'
+  color_14: '#BF68D9'
+  color_15: '#48B0BD'
+  color_16: '#A0A8B7'
+  background: '#1F2329'
+  foreground: '#A0A8B7'
+  cursor: '#A0A8B7'
+  hash: 6e943ff0095ebcd825ea6b6deaf2b7727a161388d279fd18af376e95d3a0aca2
+  hash_bg: 1751d6b3e31a5ddd39bb272202b5e3f60e671c7af95ca6aabf6ce2b8f83a1b1a
 - name: One Double Dark
   author: pamburus (https://github.com/pamburus/one-double)
   author_name: pamburus
@@ -20954,6 +21110,162 @@
   cursor: '#2A2B32'
   hash: 000931a93c25d1fac161a50e487c4c3de28f33724fb982285c1ff2ca6765b54c
   hash_bg: cc9afcb1d1f733534c1555210fc73181df3d4aed2bd6020bfd92e16a769770af
+- name: One Light Classic
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: light
+  color_01: '#DCDCDC'
+  color_02: '#E45649'
+  color_03: '#50A14F'
+  color_04: '#986801'
+  color_05: '#4078F2'
+  color_06: '#A626A4'
+  color_07: '#0184BC'
+  color_08: '#818387'
+  color_09: '#A0A1A7'
+  color_10: '#E45649'
+  color_11: '#50A14F'
+  color_12: '#986801'
+  color_13: '#4078F2'
+  color_14: '#A626A4'
+  color_15: '#0184BC'
+  color_16: '#383A42'
+  background: '#FAFAFA'
+  foreground: '#383A42'
+  cursor: '#383A42'
+  hash: b62701cab2700991f528eb1b18029ecd88ca59d2cf08e44ddf3fe66c71ebba98
+  hash_bg: 7f6fe813de8e07553a3eb71e309f1f710f53117b136cfaec174e6a04c653bc88
+- name: One Light Cool
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: light
+  color_01: '#D8DCE4'
+  color_02: '#ED4B3F'
+  color_03: '#45A345'
+  color_04: '#9C6600'
+  color_05: '#3775FF'
+  color_06: '#AC09AB'
+  color_07: '#0084C4'
+  color_08: '#7D838E'
+  color_09: '#9CA2AD'
+  color_10: '#ED4B3F'
+  color_11: '#45A345'
+  color_12: '#9C6600'
+  color_13: '#3775FF'
+  color_14: '#AC09AB'
+  color_15: '#0084C4'
+  color_16: '#323B4A'
+  background: '#F6FAFF'
+  foreground: '#323B4A'
+  cursor: '#323B4A'
+  hash: 5534c436740b685c9fc8264b921b15f68f7981ba739c76de144d69c6573c86c3
+  hash_bg: 672600931dc7ce8ec61bc0e06eb673c42109c4e05c4f6e91f47e24482fd09231
+- name: One Light Darker
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: light
+  color_01: '#CFCFCF'
+  color_02: '#D94C40'
+  color_03: '#479846'
+  color_04: '#8F5F00'
+  color_05: '#376EE8'
+  color_06: '#9C189A'
+  color_07: '#007BB2'
+  color_08: '#7A7D82'
+  color_09: '#999BA1'
+  color_10: '#D94C40'
+  color_11: '#479846'
+  color_12: '#8F5F00'
+  color_13: '#376EE8'
+  color_14: '#9C189A'
+  color_15: '#007BB2'
+  color_16: '#31353D'
+  background: '#EDEDED'
+  foreground: '#31353D'
+  cursor: '#31353D'
+  hash: ac187e5a77ad04d7b58a0e57cfee3422ed7dbef4c2ea1da670cec73fc76becb5
+  hash_bg: ffa6113dec7159ff2124d09990129766a10bedd6be1ddaa35722f1e8de93be18
+- name: One Light Deep
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: light
+  color_01: '#C9CFDB'
+  color_02: '#EA2F28'
+  color_03: '#2C9C30'
+  color_04: '#975B00'
+  color_05: '#2467FF'
+  color_06: '#A800A7'
+  color_07: '#007BC1'
+  color_08: '#757D8E'
+  color_09: '#939CAD'
+  color_10: '#EA2F28'
+  color_11: '#2C9C30'
+  color_12: '#975B00'
+  color_13: '#2467FF'
+  color_14: '#A800A7'
+  color_15: '#007BC1'
+  color_16: '#29354D'
+  background: '#E7EDF9'
+  foreground: '#29354D'
+  cursor: '#29354D'
+  hash: 26812b2ec2d611e90134141edc2fc83219ff1f9695a5014ebba0ca5ff03bdbc0
+  hash_bg: fe5b6a2162770fcf68ef70c7281c75ae96278de486eef01b9ce3c6676cdde2f6
+- name: One Light Warm
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: light
+  color_01: '#E2DCCF'
+  color_02: '#DB6052'
+  color_03: '#599F58'
+  color_04: '#946A21'
+  color_05: '#497BE5'
+  color_06: '#A0359D'
+  color_07: '#2883B4'
+  color_08: '#86827F'
+  color_09: '#A5A09D'
+  color_10: '#DB6052'
+  color_11: '#599F58'
+  color_12: '#946A21'
+  color_13: '#497BE5'
+  color_14: '#A0359D'
+  color_15: '#2883B4'
+  color_16: '#3F3934'
+  background: '#FFFAED'
+  foreground: '#3F3934'
+  cursor: '#3F3934'
+  hash: 434ebb2531ff3fa83d3024f9a5a88639585f6b379993896af287c82a37b624b2
+  hash_bg: d44a05a983a6fc4d132ed97e4aad7c0f5c8f8dc3b4fd15814b56f3ad701330dc
+- name: One Light Warmer
+  author: navarasu (https://github.com/navarasu/onedark.nvim)
+  author_name: ''
+  author_url: ''
+  variant: light
+  color_01: '#D8CEBA'
+  color_02: '#D0564A'
+  color_03: '#50954F'
+  color_04: '#8B6115'
+  color_05: '#4071DB'
+  color_06: '#962B94'
+  color_07: '#1B7AAB'
+  color_08: '#807C79'
+  color_09: '#9F9A97'
+  color_10: '#D0564A'
+  color_11: '#50954F'
+  color_12: '#8B6115'
+  color_13: '#4071DB'
+  color_14: '#962B94'
+  color_15: '#1B7AAB'
+  color_16: '#3A342F'
+  background: '#F6ECD7'
+  foreground: '#3A342F'
+  cursor: '#3A342F'
+  hash: 21c3f4d20af7a313f3feb0e246966acac2e2129efa5de326eefdb835e8af8e8e
+  hash_bg: a301ba116747ac925f11d5a1df233619a32f80d03d8a2dbd166a0d69a3a474b8
 - name: Onedark Dark
   author: olimorris (https://github.com/olimorris)
   author_name: olimorris

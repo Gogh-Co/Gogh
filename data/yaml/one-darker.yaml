@@ -1,0 +1,26 @@
+name: One Darker
+author: navarasu (https://github.com/navarasu/onedark.nvim)
+author_name: ''
+author_url: ''
+variant: dark
+color_01: '#0E1013'
+color_02: '#E55561'
+color_03: '#8EBD6B'
+color_04: '#E2B86B'
+color_05: '#4FA6ED'
+color_06: '#BF68D9'
+color_07: '#48B0BD'
+color_08: '#A0A8B7'
+color_09: '#535965'
+color_10: '#E55561'
+color_11: '#8EBD6B'
+color_12: '#E2B86B'
+color_13: '#4FA6ED'
+color_14: '#BF68D9'
+color_15: '#48B0BD'
+color_16: '#A0A8B7'
+background: '#1F2329'
+foreground: '#A0A8B7'
+cursor: '#A0A8B7'
+hash: 6e943ff0095ebcd825ea6b6deaf2b7727a161388d279fd18af376e95d3a0aca2
+hash_bg: 1751d6b3e31a5ddd39bb272202b5e3f60e671c7af95ca6aabf6ce2b8f83a1b1a

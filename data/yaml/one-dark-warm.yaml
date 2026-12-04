@@ -1,0 +1,26 @@
+name: One Dark Warm
+author: navarasu (https://github.com/navarasu/onedark.nvim)
+author_name: ''
+author_url: ''
+variant: dark
+color_01: '#191A1C'
+color_02: '#E16D77'
+color_03: '#99BC80'
+color_04: '#DFBE81'
+color_05: '#68AEE8'
+color_06: '#C27FD7'
+color_07: '#5FAFB9'
+color_08: '#B1B4B9'
+color_09: '#646568'
+color_10: '#E16D77'
+color_11: '#99BC80'
+color_12: '#DFBE81'
+color_13: '#68AEE8'
+color_14: '#C27FD7'
+color_15: '#5FAFB9'
+color_16: '#B1B4B9'
+background: '#2C2D30'
+foreground: '#B1B4B9'
+cursor: '#B1B4B9'
+hash: cf108a6771e67f739fa354d7df2c4845f8f4f3d36edcfb24f545c1bfa76b16e9
+hash_bg: 0d14088696e325611326548db8a35a70ca1717d05f4a7c4cd9f8bcc571fcb79f

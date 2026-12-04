@@ -1,0 +1,26 @@
+name: One Dark Cool
+author: navarasu (https://github.com/navarasu/onedark.nvim)
+author_name: ''
+author_url: ''
+variant: dark
+color_01: '#151820'
+color_02: '#EF5F6B'
+color_03: '#97CA72'
+color_04: '#EBC275'
+color_05: '#5AB0F6'
+color_06: '#CA72E4'
+color_07: '#4DBDCB'
+color_08: '#A5B0C5'
+color_09: '#546178'
+color_10: '#EF5F6B'
+color_11: '#97CA72'
+color_12: '#EBC275'
+color_13: '#5AB0F6'
+color_14: '#CA72E4'
+color_15: '#4DBDCB'
+color_16: '#A5B0C5'
+background: '#242B38'
+foreground: '#A5B0C5'
+cursor: '#A5B0C5'
+hash: d29a2223f08f5870ee46f5a99fa80495432303d86a84646845eda857c9169f7d
+hash_bg: c8a62346be378ec5bc869f15624a20298c8cd315f973098306aa8f49bea419d4
