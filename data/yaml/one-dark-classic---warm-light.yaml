@@ -1,0 +1,26 @@
+name: One Dark Classic - Warm Light
+author: navarasu (https://github.com/navarasu/onedark.nvim)
+author_name: ''
+author_url: ''
+variant: light
+color_01: '#E2DCCF'
+color_02: '#DB6052'
+color_03: '#599F58'
+color_04: '#946A21'
+color_05: '#497BE5'
+color_06: '#A0359D'
+color_07: '#2883B4'
+color_08: '#86827F'
+color_09: '#A5A09D'
+color_10: '#DB6052'
+color_11: '#599F58'
+color_12: '#946A21'
+color_13: '#497BE5'
+color_14: '#A0359D'
+color_15: '#2883B4'
+color_16: '#3F3934'
+background: '#FFFAED'
+foreground: '#3F3934'
+cursor: '#3F3934'
+hash: 434ebb2531ff3fa83d3024f9a5a88639585f6b379993896af287c82a37b624b2
+hash_bg: d44a05a983a6fc4d132ed97e4aad7c0f5c8f8dc3b4fd15814b56f3ad701330dc
