@@ -32,6 +32,8 @@ template — replace the hex values with your own:
 ---
 name: 'Gogh'
 author: ''             # 'Author Name (http://website.com)'
+author_name: ''        # Author Name
+author_url: ''         # http://website.com
 variant: ''            # dark or light (lowercase)
 
 color_01: '#292D3E'    # Black (Host)
@@ -78,6 +80,10 @@ style on it. Rules (checked automatically by `task validate`, see step 4):
   `Dracula+` and `dracula` all become `dracula`) — **required**. Existing
   themes keep their name, so pick a different one.
 - Foreground/background contrast of at least 2.5:1 — **recommended**, won't block your PR if you skip it.
+- `author_name` and `author_url` split the `author:` value into its name and
+  link (e.g. `author: 'Stranger Theme (https://strangertheme.com)'` →
+  `author_name: 'Stranger Theme'`, `author_url: 'https://strangertheme.com'`).
+  Fill them in whenever you know them; leave them empty otherwise.
 - All 16 ANSI colors, plus `background`, `foreground`, `cursor`.
 - Every hex value **uppercase** (`#FF0000`, not `#ff0000`) — **required**.
 
