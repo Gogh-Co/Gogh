@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+# Comments on every PR that touches themes/ with a picture of each theme it
+# adds, changes, renames or removes (tools/preview/render_pr_preview.py),
+# and edits that same comment on every push.
+#
+# Why pull_request_target: most theme PRs come from forks, and a plain
+# pull_request run from a fork gets a read-only token that can't comment.
+# pull_request_target runs THIS file and the scripts from the base branch
+# with a write token, so it must never run code from the PR: the PR's
+# commits are fetched, but never checked out, installed or executed -- the
+# renderer reads its theme files with `git cat-file` and yaml.safe_load,
+# as data. Keep it that way when editing this workflow.
+#
+# Images: GitHub has no API to attach an image to a comment, so the PNGs
+# are pushed to the orphan branch `pr-previews` (pr-<N>/<head sha>/*.png,
+# created on first use) and the comment embeds them from
+# raw.githubusercontent.com.
+#
+# Optional: set the repository variable THEME_PREVIEW_APP_URL to the
+# gogh-pr-preview web app's URL to add an "Open the interactive preview"
+# link (the app takes ?pr=<number>).
+#
+# Maintainers can also (re)render any PR by hand from the Actions tab
+# (workflow_dispatch), optionally with a note shown at the top of the
+# comment; other workflows can call it the same way (workflow_call).
+
+name: "🎨 - Preview themes on PR"
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'themes/**'
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR number to render'
+        required: true
+        type: number
+      note:
+        description: 'Optional note shown at the top of the comment'
+        required: false
+        type: string
+        default: ''
+  workflow_call:
+    inputs:
+      pr:
+        required: true
+        type: number
+      note:
+        required: false
+        type: string
+        default: ''
+
+permissions: {}
+
+concurrency:
+  group: theme-preview-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+env:
+  PREVIEW_BRANCH: pr-previews
+  COMMENT_MARKER: '<!-- gogh-theme-preview -->'
+
+jobs:
+  preview:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write        # push the images to the pr-previews branch
+      pull-requests: write   # create / edit the preview comment
+    steps:
+      # The base branch, i.e. trusted code only.
+      - name: 🏅 Checkout base branch
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: 🏅 Resolve the PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_PR: ${{ github.event.pull_request.number }}
+          EVENT_BASE: ${{ github.event.pull_request.base.sha }}
+          INPUT_PR: ${{ inputs.pr }}
+        run: |
+          if [ -n "$EVENT_PR" ]; then
+            number="$EVENT_PR"
+            base="$EVENT_BASE"
+          else
+            number="$INPUT_PR"
+            base=$(gh api "repos/${GITHUB_REPOSITORY}/pulls/${number}" --jq .base.sha)
+          fi
+          echo "number=${number}" >> "$GITHUB_OUTPUT"
+          echo "base=${base}" >> "$GITHUB_OUTPUT"
+
+      # Only fetched, never checked out: the renderer reads theme files from
+      # this commit as data.
+      - name: 🏅 Fetch the PR's commits
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BASE_SHA: ${{ steps.pr.outputs.base }}
+        run: |
+          git fetch --no-tags --quiet origin "+refs/pull/${PR_NUMBER}/head:refs/remotes/pr/head"
+          git cat-file -e "${BASE_SHA}^{commit}" 2> /dev/null || git fetch --no-tags --quiet origin "$BASE_SHA"
+
+      - name: 🏅 Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: 🏅 Install Python dependencies and fonts
+        run: |
+          pip install -r requirements.txt pillow --root-user-action=ignore
+          # DejaVu Sans Mono draws the preview; it ships with the runner
+          # image, but don't depend on that silently.
+          if ! fc-list | grep -q 'DejaVuSansMono'; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+          fi
+
+      - name: 🏅 Render previews
+        id: render
+        env:
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          BASE_SHA: ${{ steps.pr.outputs.base }}
+          APP_URL: ${{ vars.THEME_PREVIEW_APP_URL }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          head=$(git rev-parse pr/head)
+          dir="pr-${PR_NUMBER}/${head}"
+          app_url=""
+          if [ -n "$APP_URL" ]; then app_url="${APP_URL}?pr=${PR_NUMBER}"; fi
+          python tools/preview/render_pr_preview.py "$BASE_SHA" "$head" \
+            --out "$RUNNER_TEMP/preview" \
+            --image-url-base "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${PREVIEW_BRANCH}/${dir}" \
+            --file-url-base "https://github.com/${GITHUB_REPOSITORY}/blob/${head}" \
+            --app-url "$app_url" \
+            --note "$NOTE"
+          {
+            echo "dir=${dir}"
+            echo "themes=$(jq .themes "$RUNNER_TEMP/preview/summary.json")"
+            echo "images=$(find "$RUNNER_TEMP/preview/images" -name '*.png' | wc -l)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: 🏅 Publish images to the ${{ env.PREVIEW_BRANCH }} branch
+        if: steps.render.outputs.images != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          DIR: ${{ steps.render.outputs.dir }}
+        run: |
+          work="$RUNNER_TEMP/previews-branch"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" "$PREVIEW_BRANCH" > /dev/null; then
+            git clone --quiet --depth 1 --branch "$PREVIEW_BRANCH" --single-branch "$remote" "$work"
+          else
+            git init --quiet "$work"
+            git -C "$work" checkout --quiet --orphan "$PREVIEW_BRANCH"
+            git -C "$work" remote add origin "$remote"
+            printf '%s\n' \
+              '# PR theme previews' '' \
+              'Images for the comments posted by `.github/workflows/preview-on-pr.yml`' \
+              'on the `master` branch: `pr-<number>/<head commit>/*.png`. Not part of Gogh;' \
+              'safe to prune old folders (their comments lose the pictures).' > "$work/README.md"
+          fi
+          mkdir -p "$work/$DIR"
+          cp "$RUNNER_TEMP/preview/images/"*.png "$work/$DIR/"
+          cd "$work"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Images already published (re-run)."
+            exit 0
+          fi
+          git commit --quiet -m "preview: PR #${PR_NUMBER} at ${DIR##*/}"
+          # Other PRs publish to the same branch: retry on a race.
+          for attempt in 1 2 3 4 5; do
+            if git push --quiet origin "HEAD:${PREVIEW_BRANCH}"; then exit 0; fi
+            sleep $((attempt * 3))
+            git pull --quiet --rebase origin "$PREVIEW_BRANCH"
+          done
+          echo "::error::Couldn't push to ${PREVIEW_BRANCH} after 5 attempts."
+          exit 1
+
+      # One comment per PR, found by its marker and edited in place. A PR
+      # that no longer touches any theme only gets an existing comment
+      # updated, never a new one.
+      - name: 🏅 Post or update the preview comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+          THEMES: ${{ steps.render.outputs.themes }}
+        run: |
+          body="$RUNNER_TEMP/preview/comment.md"
+          id=$(gh api --paginate "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" \
+            --jq ".[] | select(.user.login == \"github-actions[bot]\" and (.body | startswith(\"${COMMENT_MARKER}\"))) | .id" \
+            | head -n 1)
+          if [ -n "$id" ]; then
+            gh api --method PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${id}" -F "body=@${body}" > /dev/null
+            echo "Updated comment ${id}."
+          elif [ "$THEMES" != "0" ]; then
+            gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -F "body=@${body}" > /dev/null
+            echo "Posted a new comment."
+          fi
+          cat "$body" >> "$GITHUB_STEP_SUMMARY"

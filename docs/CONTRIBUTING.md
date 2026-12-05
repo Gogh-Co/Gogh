@@ -135,6 +135,10 @@ task validate TITLE="theme: Add Your Theme Name"
 - **Contrast**: as in step 2, but recommended only — it's reported, not required.
 - **Colors**: every hex value uppercase, as in step 2.
 
+A bot comments on the PR with a picture of each theme in it, painted in a
+sample terminal session, and updates it on every push: check that it looks
+the way you meant.
+
 CI regenerates `data/`, `installs/`, `gogh.sh`, etc. automatically once a
 maintainer merges it.
 

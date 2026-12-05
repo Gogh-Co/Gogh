@@ -50,6 +50,21 @@ Scoped to newly *added* theme files only (`git diff --diff-filter=A` against `ba
 
 Run by CI: `.github/workflows/validate-on-pr.yml`. Run them all locally: `task validate` (see [`CONTRIBUTING.md`](../docs/CONTRIBUTING.md)).
 
+## `preview/`
+
+`render_pr_preview.py` draws every theme a PR adds, changes, renames or removes as a sample terminal session (the same one the gogh-pr-preview web app shows) and writes the PR comment that embeds the pictures: one PNG per theme, a before/after pair when a change alters colors, the palette as hex codes, the variant and the foreground/background contrast. It only previews; the checks stay in `validate/`.
+
+```sh
+pip install pillow   # plus requirements.txt
+python tools/preview/render_pr_preview.py origin/master my-branch \
+  --out /tmp/preview --image-url-base https://example.com/previews
+# -> /tmp/preview/images/*.png, /tmp/preview/comment.md, /tmp/preview/summary.json
+```
+
+The diff starts at the merge base of the two refs, like GitHub's "Files changed" tab. Theme files are read with `git cat-file` and `yaml.safe_load`, never checked out or run, which is what lets CI use it from the base branch on PRs from forks. Names are escaped before they go into the comment (no mentions, links or HTML from a theme name), files over 64 KB are skipped and at most 40 themes get pictures. Needs DejaVu Sans Mono (`fonts-dejavu-core`).
+
+Run by CI: `.github/workflows/preview-on-pr.yml` (`pull_request_target`, so it can comment on fork PRs). It pushes the PNGs to the orphan branch `pr-previews` (`pr-<N>/<head sha>/`), then creates or edits one comment per PR, found by the `<!-- gogh-theme-preview -->` marker. Set the repository variable `THEME_PREVIEW_APP_URL` to add a link to the interactive web app. To (re)render any PR by hand, run the workflow from the Actions tab with its number (`workflow_dispatch`, optional `note` shown at the top of the comment).
+
 ## `lib/`
 
 - `theme_common.py` — imported by `generate/` and `validate/`: `hash_palette`/`hash_background` (color hashing), `build_ordered_theme` (canonical field order), `slugify_theme_name`/`installer_slug`/`unique_path` (theme name → filename; `installer_slug` names both `installs/` and gogh.sh's THEMES entries; `theme_file_slugs` for all of them at once), `contrast_ratio` (WCAG contrast between two hex colors).
