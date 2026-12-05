@@ -32810,6 +32810,32 @@
   cursor: '#B8A98A'
   hash: fe732a53b280910cc0a42f15000a218af10678089ba4586daded4e2a144d95f3
   hash_bg: 91aafc51540665640194a9e54da19654cad9e6ad12be3599b22e6d44e4aabb35
+- name: mgruv light
+  author: monointerferenz
+  author_name: ''
+  author_url: https://monointerferenz.xyz
+  variant: light
+  color_01: '#403D35'
+  color_02: '#A15C58'
+  color_03: '#586F4B'
+  color_04: '#89671F'
+  color_05: '#4D6F85'
+  color_06: '#80617D'
+  color_07: '#466C68'
+  color_08: '#E7E0D3'
+  color_09: '#716C60'
+  color_10: '#7C4441'
+  color_11: '#40573A'
+  color_12: '#75561D'
+  color_13: '#3F5B72'
+  color_14: '#644B64'
+  color_15: '#355550'
+  color_16: '#FCFAF5'
+  background: '#F6F3EB'
+  foreground: '#575348'
+  cursor: '#625D51'
+  hash: 1a5eccca6e34b71034a9ba0edff338bbbc104d13ca41b9b03444f79571877b04
+  hash_bg: b22e78de330b4ccdc3e192f052ab9e7d1075b314bb00c24d59587893b1b0511d
 - name: novmbr
   author: dkeg (https://github.com/dkeg/crayolo)
   author_name: dkeg

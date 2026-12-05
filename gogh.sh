@@ -748,6 +748,7 @@ declare -a THEMES=(
   'mesila-one.sh'
   'mexico-light.sh'
   'mezcal.sh'
+  'mgruv-light.sh'
   'mgruv.sh'
   'miami-heat.sh'
   'miami.sh'
