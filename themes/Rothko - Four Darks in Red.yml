@@ -1,0 +1,29 @@
+---
+name: 'Rothko - Four Darks in Red'
+author: 'Gallery Zero (https://bigcactuslabs.github.io/gallery-zero/#rothko-four-darks-in-red)'
+author_name: 'Gallery Zero'
+author_url: 'https://bigcactuslabs.github.io/gallery-zero/#rothko-four-darks-in-red'
+variant: 'dark'
+
+color_01: '#240B08'    # Black (Host)
+color_02: '#E15A50'    # Red (Syntax string)
+color_03: '#A79D91'    # Green (Command)
+color_04: '#E8AF96'    # Yellow (Command second)
+color_05: '#A77971'    # Blue (Path)
+color_06: '#C8787B'    # Magenta (Syntax var)
+color_07: '#CCA2A0'    # Cyan (Prompt)
+color_08: '#CDB9B1'    # White
+
+color_09: '#836560'    # Bright Black
+color_10: '#FF685D'    # Bright Red (Command error)
+color_11: '#BEB1A2'    # Bright Green (Exec)
+color_12: '#FFC3A9'    # Bright Yellow
+color_13: '#C5887D'    # Bright Blue (Folder)
+color_14: '#EC8287'    # Bright Magenta
+color_15: '#EAB3B0'    # Bright Cyan
+color_16: '#F6ECE8'    # Bright White
+
+background: '#34120F'  # Background
+foreground: '#E1D0CB'  # Foreground (Text)
+
+cursor: '#F0574E'      # Cursor

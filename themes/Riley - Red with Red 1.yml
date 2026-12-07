@@ -1,0 +1,29 @@
+---
+name: 'Riley - Red with Red 1'
+author: 'Gallery Zero (https://bigcactuslabs.github.io/gallery-zero/#riley-red-with-red-1)'
+author_name: 'Gallery Zero'
+author_url: 'https://bigcactuslabs.github.io/gallery-zero/#riley-red-with-red-1'
+variant: 'light'
+
+color_01: '#001437'    # Black (Host)
+color_02: '#951600'    # Red (Syntax string)
+color_03: '#005724'    # Green (Command)
+color_04: '#694200'    # Yellow (Command second)
+color_05: '#003FB7'    # Blue (Path)
+color_06: '#890085'    # Magenta (Syntax var)
+color_07: '#005261'    # Cyan (Prompt)
+color_08: '#FEE3E9'    # White
+
+color_09: '#174A92'    # Bright Black
+color_10: '#7F3300'    # Bright Red (Command error)
+color_11: '#295400'    # Bright Green (Exec)
+color_12: '#614700'    # Bright Yellow
+color_13: '#3D00E9'    # Bright Blue (Folder)
+color_14: '#7D00A1'    # Bright Magenta
+color_15: '#005458'    # Bright Cyan
+color_16: '#FFF8F9'    # Bright White
+
+background: '#F97D9E'  # Background
+foreground: '#001437'  # Foreground (Text)
+
+cursor: '#001437'      # Cursor
