@@ -31724,6 +31724,126 @@
     }
   },
   {
+    "theme": "Condo - The Fallen Butler",
+    "background": "#221227",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#E3E1DB",
+        "Score": "AAA",
+        "Ratio": "13.6"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#3C2B42",
+        "Score": "Fail",
+        "Ratio": "1.4"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#EB7E63",
+        "Score": "AA",
+        "Ratio": "6.5"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#88B24B",
+        "Score": "AAA",
+        "Ratio": "7.2"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#C49A4A",
+        "Score": "AA",
+        "Ratio": "6.8"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#7BA4D9",
+        "Score": "AA",
+        "Ratio": "6.9"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#B590D0",
+        "Score": "AA",
+        "Ratio": "6.6"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#74ADB0",
+        "Score": "AAA",
+        "Ratio": "7.0"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#E3E1DB",
+        "Score": "AAA",
+        "Ratio": "13.6"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#75657C",
+        "Score": "AA Large",
+        "Ratio": "3.3"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FFAD8D",
+        "Score": "AAA",
+        "Ratio": "9.8"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#B7D176",
+        "Score": "AAA",
+        "Ratio": "10.5"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#E2BF7D",
+        "Score": "AAA",
+        "Ratio": "10.1"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#A3C7F6",
+        "Score": "AAA",
+        "Ratio": "10.2"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#D5B5EE",
+        "Score": "AAA",
+        "Ratio": "9.9"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#9ECFD1",
+        "Score": "AAA",
+        "Ratio": "10.4"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#F6F5F1",
+        "Score": "AAA",
+        "Ratio": "16.3"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#EFA187",
+        "Score": "AAA",
+        "Ratio": "8.6"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 12,
+      "Fail": 1,
+      "AA": 4,
+      "AA Large": 1
+    }
+  },
+  {
     "theme": "Constant Perceptual Luminosity Dark",
     "background": "#000000",
     "results": [
@@ -36868,6 +36988,125 @@
     }
   },
   {
+    "theme": "De Amaral - Piramide D",
+    "background": "#95621C",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#FFFBF5",
+        "Score": "AA",
+        "Ratio": "5.0"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#3D3021",
+        "Score": "Fail",
+        "Ratio": "2.5"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#FFCCA1",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#F3D4A5",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#FFE7B0",
+        "Score": "AA Large",
+        "Ratio": "4.3"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#ECD3B4",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#F2D0B8",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#EBE0CB",
+        "Score": "AA Large",
+        "Ratio": "4.0"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#EBDCC2",
+        "Score": "AA Large",
+        "Ratio": "3.9"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#DCC7AF",
+        "Score": "AA Large",
+        "Ratio": "3.2"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FFD9B9",
+        "Score": "AA Large",
+        "Ratio": "3.9"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#FFDDAA",
+        "Score": "AA Large",
+        "Ratio": "4.0"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#FFF2D4",
+        "Score": "AA",
+        "Ratio": "4.7"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#FFDBAB",
+        "Score": "AA Large",
+        "Ratio": "4.0"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#FFD9BE",
+        "Score": "AA Large",
+        "Ratio": "3.9"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#FAE9CA",
+        "Score": "AA Large",
+        "Ratio": "4.3"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#FFFBF5",
+        "Score": "AA",
+        "Ratio": "5.0"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#F7E2B8",
+        "Score": "AA Large",
+        "Ratio": "4.1"
+      }
+    ],
+    "scoreCounts": {
+      "AA": 3,
+      "Fail": 1,
+      "AA Large": 14
+    }
+  },
+  {
     "theme": "Decaf",
     "background": "#2D2D2D",
     "results": [
@@ -37704,6 +37943,126 @@
       "Fail": 3,
       "AA Large": 4,
       "AA": 5
+    }
+  },
+  {
+    "theme": "Demuth - My Egypt",
+    "background": "#F7F3EB",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#1A1B1C",
+        "Score": "AAA",
+        "Ratio": "15.6"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#1A1B1C",
+        "Score": "AAA",
+        "Ratio": "15.6"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#E44919",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#648B1F",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#B07205",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#0075D3",
+        "Score": "AA Large",
+        "Ratio": "4.2"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#D65072",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#068AB0",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#D2CFC8",
+        "Score": "Fail",
+        "Ratio": "1.4"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#656F77",
+        "Score": "AA",
+        "Ratio": "4.6"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#CB3803",
+        "Score": "AA",
+        "Ratio": "4.6"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#547904",
+        "Score": "AA",
+        "Ratio": "4.6"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#986303",
+        "Score": "AA",
+        "Ratio": "4.6"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#0467B9",
+        "Score": "AA",
+        "Ratio": "5.2"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#D70E5D",
+        "Score": "AA",
+        "Ratio": "4.6"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#057799",
+        "Score": "AA",
+        "Ratio": "4.6"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#E6E3DB",
+        "Score": "Fail",
+        "Ratio": "1.2"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#A2401F",
+        "Score": "AA",
+        "Ratio": "5.8"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 2,
+      "AA Large": 6,
+      "Fail": 2,
+      "AA": 8
     }
   },
   {
@@ -84488,6 +84847,126 @@
     }
   },
   {
+    "theme": "Monet - Brume",
+    "background": "#31413B",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#E0DACC",
+        "Score": "AAA",
+        "Ratio": "7.7"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#202F2C",
+        "Score": "Fail",
+        "Ratio": "1.3"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#FF8D6A",
+        "Score": "AA",
+        "Ratio": "4.8"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#9BBBA1",
+        "Score": "AA",
+        "Ratio": "5.1"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#CCAB7F",
+        "Score": "AA",
+        "Ratio": "5.0"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#8DB8CE",
+        "Score": "AA",
+        "Ratio": "5.1"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#D5A2A1",
+        "Score": "AA",
+        "Ratio": "4.9"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#8DBCB8",
+        "Score": "AA",
+        "Ratio": "5.1"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#C7C5B6",
+        "Score": "AA",
+        "Ratio": "6.2"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#7E8A80",
+        "Score": "Fail",
+        "Ratio": "3.0"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FFBBA6",
+        "Score": "AA",
+        "Ratio": "6.6"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#BBD6BF",
+        "Score": "AA",
+        "Ratio": "6.9"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#E5C9A3",
+        "Score": "AA",
+        "Ratio": "6.8"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#AFD4E7",
+        "Score": "AA",
+        "Ratio": "6.9"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#EEC1C0",
+        "Score": "AA",
+        "Ratio": "6.7"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#AFD7D4",
+        "Score": "AA",
+        "Ratio": "6.9"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#F1EFE4",
+        "Score": "AAA",
+        "Ratio": "9.3"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#F77C56",
+        "Score": "AA Large",
+        "Ratio": "4.1"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 2,
+      "Fail": 2,
+      "AA": 13,
+      "AA Large": 1
+    }
+  },
+  {
     "theme": "Mono Amber",
     "background": "#2B1900",
     "results": [
@@ -102776,6 +103255,125 @@
     }
   },
   {
+    "theme": "Pelton - Ahmi in Egypt",
+    "background": "#12163B",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#EEC865",
+        "Score": "AAA",
+        "Ratio": "10.9"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#1D1F48",
+        "Score": "Fail",
+        "Ratio": "1.1"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#F44F5D",
+        "Score": "AA",
+        "Ratio": "5.1"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#37B085",
+        "Score": "AA",
+        "Ratio": "6.4"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#E9A129",
+        "Score": "AAA",
+        "Ratio": "8.0"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#578EF8",
+        "Score": "AA",
+        "Ratio": "5.5"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#C372DB",
+        "Score": "AA",
+        "Ratio": "5.6"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#2BB3B7",
+        "Score": "AA",
+        "Ratio": "6.8"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#E2D6C2",
+        "Score": "AAA",
+        "Ratio": "12.2"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#434784",
+        "Score": "Fail",
+        "Ratio": "2.0"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FA8D87",
+        "Score": "AAA",
+        "Ratio": "7.7"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#6BD2A8",
+        "Score": "AAA",
+        "Ratio": "9.5"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#FCCC72",
+        "Score": "AAA",
+        "Ratio": "11.7"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#8BB5FA",
+        "Score": "AAA",
+        "Ratio": "8.4"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#DD92F4",
+        "Score": "AAA",
+        "Ratio": "7.9"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#74D3D8",
+        "Score": "AAA",
+        "Ratio": "10.0"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#F6F1E7",
+        "Score": "AAA",
+        "Ratio": "15.5"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#EEC865",
+        "Score": "AAA",
+        "Ratio": "10.9"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 11,
+      "Fail": 2,
+      "AA": 5
+    }
+  },
+  {
     "theme": "Pencil Dark",
     "background": "#212121",
     "results": [
@@ -111744,6 +112342,125 @@
     }
   },
   {
+    "theme": "Riley - Red with Red 1",
+    "background": "#F97D9E",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#001437",
+        "Score": "AAA",
+        "Ratio": "7.3"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#001437",
+        "Score": "AAA",
+        "Ratio": "7.3"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#951600",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#005724",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#694200",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#003FB7",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#890085",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#005261",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#FEE3E9",
+        "Score": "Fail",
+        "Ratio": "2.1"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#174A92",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#7F3300",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#295400",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#614700",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#3D00E9",
+        "Score": "AA Large",
+        "Ratio": "3.6"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#7D00A1",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#005458",
+        "Score": "AA Large",
+        "Ratio": "3.5"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#FFF8F9",
+        "Score": "Fail",
+        "Ratio": "2.4"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#001437",
+        "Score": "AAA",
+        "Ratio": "7.3"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 3,
+      "AA Large": 13,
+      "Fail": 2
+    }
+  },
+  {
     "theme": "Rippedcasts",
     "background": "#2B2B2B",
     "results": [
@@ -112220,6 +112937,126 @@
       "Fail": 1,
       "AA": 2,
       "AA Large": 3
+    }
+  },
+  {
+    "theme": "Rothko - Four Darks in Red",
+    "background": "#34120F",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#E1D0CB",
+        "Score": "AAA",
+        "Ratio": "11.4"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#240B08",
+        "Score": "Fail",
+        "Ratio": "1.1"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#E15A50",
+        "Score": "AA",
+        "Ratio": "4.7"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#A79D91",
+        "Score": "AA",
+        "Ratio": "6.3"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#E8AF96",
+        "Score": "AAA",
+        "Ratio": "8.9"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#A77971",
+        "Score": "AA",
+        "Ratio": "4.5"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#C8787B",
+        "Score": "AA",
+        "Ratio": "5.2"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#CCA2A0",
+        "Score": "AAA",
+        "Ratio": "7.5"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#CDB9B1",
+        "Score": "AAA",
+        "Ratio": "9.0"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#836560",
+        "Score": "AA Large",
+        "Ratio": "3.2"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FF685D",
+        "Score": "AA",
+        "Ratio": "6.0"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#BEB1A2",
+        "Score": "AAA",
+        "Ratio": "8.1"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#FFC3A9",
+        "Score": "AAA",
+        "Ratio": "11.0"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#C5887D",
+        "Score": "AA",
+        "Ratio": "5.8"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#EC8287",
+        "Score": "AA",
+        "Ratio": "6.5"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#EAB3B0",
+        "Score": "AAA",
+        "Ratio": "9.3"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#F6ECE8",
+        "Score": "AAA",
+        "Ratio": "14.6"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#F0574E",
+        "Score": "AA",
+        "Ratio": "5.0"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 8,
+      "Fail": 1,
+      "AA": 8,
+      "AA Large": 1
     }
   },
   {
@@ -130518,6 +131355,126 @@
       "AAA": 15,
       "Fail": 2,
       "AA": 1
+    }
+  },
+  {
+    "theme": "Tanaka - Electric Dress",
+    "background": "#0E0F14",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#EEEBDF",
+        "Score": "AAA",
+        "Ratio": "16.0"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#050608",
+        "Score": "Fail",
+        "Ratio": "1.1"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#FF2E30",
+        "Score": "AA",
+        "Ratio": "5.2"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#36B92B",
+        "Score": "AAA",
+        "Ratio": "7.4"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#FCA601",
+        "Score": "AAA",
+        "Ratio": "9.7"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#4475F6",
+        "Score": "AA",
+        "Ratio": "4.7"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#FB3A7F",
+        "Score": "AA",
+        "Ratio": "5.5"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#03C3C3",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#CDCAC3",
+        "Score": "AAA",
+        "Ratio": "11.7"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#73747C",
+        "Score": "AA Large",
+        "Ratio": "4.1"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FE7802",
+        "Score": "AAA",
+        "Ratio": "7.2"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#6DE850",
+        "Score": "AAA",
+        "Ratio": "12.1"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#FDF708",
+        "Score": "AAA",
+        "Ratio": "16.9"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#6D9FFE",
+        "Score": "AAA",
+        "Ratio": "7.3"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#A670F3",
+        "Score": "AA",
+        "Ratio": "5.7"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#60EAE2",
+        "Score": "AAA",
+        "Ratio": "13.1"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#F7F5EC",
+        "Score": "AAA",
+        "Ratio": "17.5"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#FB4B19",
+        "Score": "AA",
+        "Ratio": "5.6"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 11,
+      "Fail": 1,
+      "AA": 5,
+      "AA Large": 1
     }
   },
   {

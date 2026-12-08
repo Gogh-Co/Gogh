@@ -1,0 +1,26 @@
+name: Monet - Brume
+author: Gallery Zero (https://bigcactuslabs.github.io/gallery-zero/#monet-brume)
+author_name: Gallery Zero
+author_url: https://bigcactuslabs.github.io/gallery-zero/#monet-brume
+variant: dark
+color_01: '#202F2C'
+color_02: '#FF8D6A'
+color_03: '#9BBBA1'
+color_04: '#CCAB7F'
+color_05: '#8DB8CE'
+color_06: '#D5A2A1'
+color_07: '#8DBCB8'
+color_08: '#C7C5B6'
+color_09: '#7E8A80'
+color_10: '#FFBBA6'
+color_11: '#BBD6BF'
+color_12: '#E5C9A3'
+color_13: '#AFD4E7'
+color_14: '#EEC1C0'
+color_15: '#AFD7D4'
+color_16: '#F1EFE4'
+background: '#31413B'
+foreground: '#E0DACC'
+cursor: '#F77C56'
+hash: e2a573a50440bcd8477c16cb4573c8187116faabde490a2c5558735b4677e47d
+hash_bg: c951997dc4328d31b22ae560dbd40b75f50c15f370c6a4f1d1dbdbda9db5ec31
