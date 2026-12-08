@@ -307,6 +307,7 @@ declare -a THEMES=(
   'claude.sh'
   'clear-dark.sh'
   'clear-light.sh'
+  'clear-paper.sh'
   'clone-of-ubuntu.sh'
   'clrs.sh'
   'cobalt-neon.sh'

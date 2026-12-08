@@ -30410,6 +30410,123 @@
     }
   },
   {
+    "theme": "Clear Paper",
+    "background": "#FAF7F0",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#1A1713",
+        "Score": "AAA",
+        "Ratio": "16.7"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#1A1713",
+        "Score": "AAA",
+        "Ratio": "16.7"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#891919",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#095225",
+        "Score": "AAA",
+        "Ratio": "8.7"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#594300",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#0A3C8C",
+        "Score": "AAA",
+        "Ratio": "9.6"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#6B1A63",
+        "Score": "AAA",
+        "Ratio": "10.1"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#004D61",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#3D372F",
+        "Score": "AAA",
+        "Ratio": "11.0"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#4A4239",
+        "Score": "AAA",
+        "Ratio": "9.2"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#8B171C",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#095227",
+        "Score": "AAA",
+        "Ratio": "8.7"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#5A4300",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#13419A",
+        "Score": "AAA",
+        "Ratio": "8.7"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#781E72",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#004D62",
+        "Score": "AAA",
+        "Ratio": "8.8"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#26221C",
+        "Score": "AAA",
+        "Ratio": "14.8"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#1A1713",
+        "Score": "AAA",
+        "Ratio": "16.7"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 18
+    }
+  },
+  {
     "theme": "Clone Of Ubuntu",
     "background": "#300A24",
     "results": [
