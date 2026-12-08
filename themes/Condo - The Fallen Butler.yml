@@ -1,0 +1,29 @@
+---
+name: 'Condo - The Fallen Butler'
+author: 'Gallery Zero (https://bigcactuslabs.github.io/gallery-zero/#condo-the-fallen-butler)'
+author_name: 'Gallery Zero'
+author_url: 'https://bigcactuslabs.github.io/gallery-zero/#condo-the-fallen-butler'
+variant: 'dark'
+
+color_01: '#3C2B42'    # Black (Host)
+color_02: '#EB7E63'    # Red (Syntax string)
+color_03: '#88B24B'    # Green (Command)
+color_04: '#C49A4A'    # Yellow (Command second)
+color_05: '#7BA4D9'    # Blue (Path)
+color_06: '#B590D0'    # Magenta (Syntax var)
+color_07: '#74ADB0'    # Cyan (Prompt)
+color_08: '#E3E1DB'    # White
+
+color_09: '#75657C'    # Bright Black
+color_10: '#FFAD8D'    # Bright Red (Command error)
+color_11: '#B7D176'    # Bright Green (Exec)
+color_12: '#E2BF7D'    # Bright Yellow
+color_13: '#A3C7F6'    # Bright Blue (Folder)
+color_14: '#D5B5EE'    # Bright Magenta
+color_15: '#9ECFD1'    # Bright Cyan
+color_16: '#F6F5F1'    # Bright White
+
+background: '#221227'  # Background
+foreground: '#E3E1DB'  # Foreground (Text)
+
+cursor: '#EFA187'      # Cursor
