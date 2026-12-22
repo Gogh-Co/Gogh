@@ -905,6 +905,7 @@ declare -a THEMES=(
   'outrun-dark.sh'
   'outrun-electric.sh'
   'overnight-slumber.sh'
+  'overprint-night.sh'
   'owl.sh'
   'oxblood.sh'
   'oxide.sh'

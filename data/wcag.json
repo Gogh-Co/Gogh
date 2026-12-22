@@ -99668,6 +99668,125 @@
     }
   },
   {
+    "theme": "Overprint Night",
+    "background": "#100D16",
+    "results": [
+      {
+        "Color": "Foreground",
+        "Hex": "#F4F0F5",
+        "Score": "AAA",
+        "Ratio": "17.1"
+      },
+      {
+        "Color": "color_01",
+        "Hex": "#5C5467",
+        "Score": "Fail",
+        "Ratio": "2.7"
+      },
+      {
+        "Color": "color_02",
+        "Hex": "#FFA4B2",
+        "Score": "AAA",
+        "Ratio": "10.3"
+      },
+      {
+        "Color": "color_03",
+        "Hex": "#9ECE6A",
+        "Score": "AAA",
+        "Ratio": "10.5"
+      },
+      {
+        "Color": "color_04",
+        "Hex": "#E0AF68",
+        "Score": "AAA",
+        "Ratio": "9.6"
+      },
+      {
+        "Color": "color_05",
+        "Hex": "#7AA2F7",
+        "Score": "AAA",
+        "Ratio": "7.6"
+      },
+      {
+        "Color": "color_06",
+        "Hex": "#BB9AF7",
+        "Score": "AAA",
+        "Ratio": "8.3"
+      },
+      {
+        "Color": "color_07",
+        "Hex": "#85CDC7",
+        "Score": "AAA",
+        "Ratio": "10.6"
+      },
+      {
+        "Color": "color_08",
+        "Hex": "#DFDAE3",
+        "Score": "AAA",
+        "Ratio": "14.0"
+      },
+      {
+        "Color": "color_09",
+        "Hex": "#897E94",
+        "Score": "AA",
+        "Ratio": "5.0"
+      },
+      {
+        "Color": "color_10",
+        "Hex": "#FCB9C5",
+        "Score": "AAA",
+        "Ratio": "11.8"
+      },
+      {
+        "Color": "color_11",
+        "Hex": "#B6D891",
+        "Score": "AAA",
+        "Ratio": "12.1"
+      },
+      {
+        "Color": "color_12",
+        "Hex": "#E6C18F",
+        "Score": "AAA",
+        "Ratio": "11.3"
+      },
+      {
+        "Color": "color_13",
+        "Hex": "#9CB8F6",
+        "Score": "AAA",
+        "Ratio": "9.7"
+      },
+      {
+        "Color": "color_14",
+        "Hex": "#DFBBFB",
+        "Score": "AAA",
+        "Ratio": "11.6"
+      },
+      {
+        "Color": "color_15",
+        "Hex": "#A4D7D4",
+        "Score": "AAA",
+        "Ratio": "12.1"
+      },
+      {
+        "Color": "color_16",
+        "Hex": "#F4F0F5",
+        "Score": "AAA",
+        "Ratio": "17.1"
+      },
+      {
+        "Color": "cursor",
+        "Hex": "#D3A4FF",
+        "Score": "AAA",
+        "Ratio": "9.6"
+      }
+    ],
+    "scoreCounts": {
+      "AAA": 16,
+      "Fail": 1,
+      "AA": 1
+    }
+  },
+  {
     "theme": "Oxblood",
     "background": "#140B0D",
     "results": [
