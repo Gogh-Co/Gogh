@@ -15806,6 +15806,214 @@
   cursor: '#EDE6D3'
   hash: 52d4bb5cb492b9ee9e137a2ef7a8dee1d4b29482f5e72b2bf0b715468f04bb47
   hash_bg: 110c5728042d1d2dbe45b2b254b761a6c22cf9dee0fb825ee5403c3e19eca700
+- name: Knurl Brass Dark
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: dark
+  color_01: '#5B5B5B'
+  color_02: '#FF5C59'
+  color_03: '#64BD65'
+  color_04: '#CCA539'
+  color_05: '#6EACFF'
+  color_06: '#D5A901'
+  color_07: '#37B9C6'
+  color_08: '#D4D4D4'
+  color_09: '#8F8F8F'
+  color_10: '#FF5C59'
+  color_11: '#64BD65'
+  color_12: '#CCA539'
+  color_13: '#6EACFF'
+  color_14: '#D5A901'
+  color_15: '#37B9C6'
+  color_16: '#FFFFFF'
+  background: '#202020'
+  foreground: '#D4D4D4'
+  cursor: '#FD823D'
+  hash: 1e1c3c7407ff41af053d75a8a153b0d3ec04657e563d2e735618602c883db211
+  hash_bg: e6492298663ef0a9e6bc72e1d9778a09cdb152410edfb3ce96dcd0e612690868
+- name: Knurl Brass Light
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: light
+  color_01: '#272727'
+  color_02: '#CD1526'
+  color_03: '#15761F'
+  color_04: '#8C6C00'
+  color_05: '#0063C9'
+  color_06: '#825901'
+  color_07: '#007D87'
+  color_08: '#636363'
+  color_09: '#6F6F6F'
+  color_10: '#CD1526'
+  color_11: '#15761F'
+  color_12: '#8C6C00'
+  color_13: '#0063C9'
+  color_14: '#825901'
+  color_15: '#007D87'
+  color_16: '#747474'
+  background: '#FFFFFF'
+  foreground: '#3D3D3D'
+  cursor: '#CA5801'
+  hash: ac4e88ba42f03a963d057fe0b1b93825b726f324e4f5ea1fbf1f6c8db0d1716e
+  hash_bg: 07ee686b3ce29f11070f5edcd6f0da03659e67becfba76650c1c6b5ac079847a
+- name: Knurl Enamel Dark
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: dark
+  color_01: '#5B5B5B'
+  color_02: '#FF5C59'
+  color_03: '#64BD65'
+  color_04: '#CCA539'
+  color_05: '#6EACFF'
+  color_06: '#8AADFE'
+  color_07: '#37B9C6'
+  color_08: '#D4D4D4'
+  color_09: '#8F8F8F'
+  color_10: '#FF5C59'
+  color_11: '#64BD65'
+  color_12: '#CCA539'
+  color_13: '#6EACFF'
+  color_14: '#8AADFE'
+  color_15: '#37B9C6'
+  color_16: '#FFFFFF'
+  background: '#202020'
+  foreground: '#D4D4D4'
+  cursor: '#FB803B'
+  hash: fe2dac1d2cc170fec99e0fd1e4aa52cc4f0a1e18f030cfc3ce83eaedf44c7bd1
+  hash_bg: e6492298663ef0a9e6bc72e1d9778a09cdb152410edfb3ce96dcd0e612690868
+- name: Knurl Enamel Light
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: light
+  color_01: '#272727'
+  color_02: '#CD1526'
+  color_03: '#15761F'
+  color_04: '#8C6C00'
+  color_05: '#0063C9'
+  color_06: '#294ECD'
+  color_07: '#007D87'
+  color_08: '#636363'
+  color_09: '#6F6F6F'
+  color_10: '#CD1526'
+  color_11: '#15761F'
+  color_12: '#8C6C00'
+  color_13: '#0063C9'
+  color_14: '#294ECD'
+  color_15: '#007D87'
+  color_16: '#747474'
+  background: '#FFFFFF'
+  foreground: '#3D3D3D'
+  cursor: '#CE5900'
+  hash: 819d2cd9f8897ac68eeca33e88c750909df5fb4100204a54ca22effbd704241a
+  hash_bg: 07ee686b3ce29f11070f5edcd6f0da03659e67becfba76650c1c6b5ac079847a
+- name: Knurl Patina Dark
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: dark
+  color_01: '#5B5B5B'
+  color_02: '#FF5C59'
+  color_03: '#64BD65'
+  color_04: '#CCA539'
+  color_05: '#6EACFF'
+  color_06: '#5CC678'
+  color_07: '#37B9C6'
+  color_08: '#D4D4D4'
+  color_09: '#8F8F8F'
+  color_10: '#FF5C59'
+  color_11: '#64BD65'
+  color_12: '#CCA539'
+  color_13: '#6EACFF'
+  color_14: '#5CC678'
+  color_15: '#37B9C6'
+  color_16: '#FFFFFF'
+  background: '#202020'
+  foreground: '#D4D4D4'
+  cursor: '#FE833E'
+  hash: c5125d3b7a83105c94a9f239164c89cf1544d8432b898d9c4f067eb1c1cfbeca
+  hash_bg: e6492298663ef0a9e6bc72e1d9778a09cdb152410edfb3ce96dcd0e612690868
+- name: Knurl Patina Light
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: light
+  color_01: '#272727'
+  color_02: '#CD1526'
+  color_03: '#15761F'
+  color_04: '#8C6C00'
+  color_05: '#0063C9'
+  color_06: '#006A2E'
+  color_07: '#007D87'
+  color_08: '#636363'
+  color_09: '#6F6F6F'
+  color_10: '#CD1526'
+  color_11: '#15761F'
+  color_12: '#8C6C00'
+  color_13: '#0063C9'
+  color_14: '#006A2E'
+  color_15: '#007D87'
+  color_16: '#747474'
+  background: '#FFFFFF'
+  foreground: '#3D3D3D'
+  cursor: '#CB5802'
+  hash: 99759f2a0977b092ce6bfaf9fef21753d85100bfb7492d6c971e5fba773a04a8
+  hash_bg: 07ee686b3ce29f11070f5edcd6f0da03659e67becfba76650c1c6b5ac079847a
+- name: Knurl Poster Dark
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: dark
+  color_01: '#5B5B5B'
+  color_02: '#FF5C59'
+  color_03: '#64BD65'
+  color_04: '#CCA539'
+  color_05: '#6EACFF'
+  color_06: '#FF8F79'
+  color_07: '#37B9C6'
+  color_08: '#D4D4D4'
+  color_09: '#8F8F8F'
+  color_10: '#FF5C59'
+  color_11: '#64BD65'
+  color_12: '#CCA539'
+  color_13: '#6EACFF'
+  color_14: '#FF8F79'
+  color_15: '#37B9C6'
+  color_16: '#FFFFFF'
+  background: '#202020'
+  foreground: '#D4D4D4'
+  cursor: '#FB803B'
+  hash: e7e23a45b5871163087638f0a39c1032fed731869ecb86e94b2bf9647dbdd554
+  hash_bg: e6492298663ef0a9e6bc72e1d9778a09cdb152410edfb3ce96dcd0e612690868
+- name: Knurl Poster Light
+  author: Knurl (https://github.com/knurl-theme)
+  author_name: Knurl
+  author_url: https://github.com/knurl-theme
+  variant: light
+  color_01: '#272727'
+  color_02: '#CD1526'
+  color_03: '#15761F'
+  color_04: '#8C6C00'
+  color_05: '#0063C9'
+  color_06: '#9D1C00'
+  color_07: '#007D87'
+  color_08: '#636363'
+  color_09: '#6F6F6F'
+  color_10: '#CD1526'
+  color_11: '#15761F'
+  color_12: '#8C6C00'
+  color_13: '#0063C9'
+  color_14: '#9D1C00'
+  color_15: '#007D87'
+  color_16: '#747474'
+  background: '#FFFFFF'
+  foreground: '#3D3D3D'
+  cursor: '#D05A00'
+  hash: 9435ed82a4a0b6bf51b1061423e73f35946e9043c92cbdade474155c4e8c1c4a
+  hash_bg: 07ee686b3ce29f11070f5edcd6f0da03659e67becfba76650c1c6b5ac079847a
 - name: Kokiri
   author: Chuck
   author_name: Chuck
