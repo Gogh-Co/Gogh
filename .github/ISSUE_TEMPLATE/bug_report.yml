@@ -16,6 +16,7 @@ body:
       description: Which terminal is affected?
       options:
         - Alacritty
+        - Black Box
         - Contour
         - COSMIC Terminal
         - Cygwin
@@ -34,7 +35,9 @@ body:
         - Terminator
         - Termux
         - Tilix
+        - VS Code
         - Wezterm
+        - Windows Terminal
         - XFCE4
         - xterm
         - Zellij

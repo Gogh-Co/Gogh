@@ -1682,13 +1682,20 @@ if [[ -z "${TERMINAL:-}" ]]; then
   # Other terminals opened from those shells inherit it, so one that was
   # already recognised above wins.
   case "${TERMINAL}" in
-    alacritty|contour|cosmic-term|foot|ghostty|gnome-terminal*|guake|\
+    alacritty|blackbox*|contour|cosmic-term|foot|ghostty|gnome-terminal*|guake|\
     io.elementary.t*|kitty|kmscon|konsole|linux|mate-terminal|pantheon-terminal|\
     terminator|termux|tilix|xfce4-terminal|xterm|zellij )
       ;;
     * )
       if [[ "${TERM_PROGRAM:-}" = "WezTerm" ]]; then
         TERMINAL="wezterm"
+      elif [[ "${TERM_PROGRAM:-}" = "vscode" ]]; then
+        TERMINAL="vscode"
+      elif [[ "${TERM_PROGRAM:-}" = "BlackBox" ]]; then
+        # Only the Flatpak, whose shells aren't children of Black Box
+        TERMINAL="blackbox"
+      elif [[ -n "${WT_SESSION:-}" ]] && [[ "${TERM_PROGRAM:-}" != "mintty" ]]; then
+        TERMINAL="windows-terminal"
       fi
       ;;
   esac
