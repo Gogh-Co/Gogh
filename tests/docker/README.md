@@ -40,15 +40,15 @@ terminal's config file.
   `guake.style.font` (no profile list, so no schema-default gap to hit)
   and gets its own check for that reason.
 - **`run-file-terminals.sh`** -- xfce4-terminal, foot, Konsole, kitty,
-  kmscon, Termux, Linux vt, mintty, Alacritty, Terminator, and Ghostty's
-  config-writing logic. Also the real end-to-end path, checking the
+  kmscon, Termux, Linux vt, mintty, Alacritty, Terminator, and Contour's
+  and Ghostty's config-writing logic. Also the real end-to-end path, checking the
   written config file contains the expected color. Alacritty is checked
   twice: from scratch, and over a config with color tables that must get
   commented out. Terminator is checked from scratch and over the minimal
   config it creates on first launch; the from-scratch case is what caught
   the Terminator bug
-  below. Ghostty isn't an Ubuntu 24.04 apt package, but `apply_ghostty`
-  only writes a file, so it's testable without it.
+  below. Neither Contour nor Ghostty is an Ubuntu 24.04 apt package, but their
+  apply functions only write a file, so they're testable without them.
 
 ### Not covered, and why
 
