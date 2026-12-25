@@ -94,7 +94,12 @@ cat '$cfgfile' 2>&1 || echo 'MISSING FILE'
   fi
 }
 
-run_multi_terminal "xfce4-terminal (multi)" "xfce4-terminal" "391 392 393 394 395 396" \
+# The checked theme goes last, after five others. Its number is looked up in the
+# THEMES array because it changes whenever a theme is added before it.
+multi_last="$(sed -n "s/^  '\(.*\)\.sh'\$/\1/p" "$REPO_ROOT/gogh.sh" | grep -nx 'everforest-light-soft' | cut -d: -f1)" \
+  || { echo "everforest-light-soft is not in the THEMES array of gogh.sh" >&2; exit 1; }
+
+run_multi_terminal "xfce4-terminal (multi)" "xfce4-terminal" "$(seq -s ' ' "$((multi_last - 5))" "$multi_last")" \
   "/root/.local/share/xfce4/terminal/colorschemes/everforest-light-soft.theme" \
   "5C6A72"
 
