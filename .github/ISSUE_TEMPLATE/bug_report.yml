@@ -17,6 +17,7 @@ body:
       options:
         - Alacritty
         - Contour
+        - COSMIC Terminal
         - Cygwin
         - Foot
         - Ghostty

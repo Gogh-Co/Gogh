@@ -595,6 +595,54 @@ addAlacrittyImport () {
   ' "${config}"
 }
 
+# Print a COSMIC Terminal color scheme map with the scheme `name` set to `body`
+# (its RON fields), replacing the entry of that name or adding one with the next
+# free id. Every other entry is copied as it is. Exits 3 on anything but the
+# exact layout COSMIC itself writes: the map holds all the user's schemes, and
+# COSMIC drops them if it can't parse the file.
+setCosmicScheme () {
+  local config="${1}"
+  local name="${2}"
+  local body="${3}"
+
+  [[ -s "${config}" ]] || config=/dev/null
+
+  # Through the environment because `awk -v` would process backslashes
+  SCHEME_NAME="        name: \"${name}\"," SCHEME_BODY="${body}" awk '
+    function fail() { failed = 1; exit 3 }
+    function entry(id) { return "    " id ": (\n" ENVIRON["SCHEME_BODY"] "\n    ),\n" }
+    NR == 1 && $0 == "{}" { closed = 1; next }
+    NR == 1 { if ($0 != "{") fail(); next }
+    closed { fail() }
+    !inside && $0 == "}" { closed = 1; next }
+    !inside && /^    [0-9]+: \($/ {
+      id = $1; sub(/:$/, "", id)
+      if (id + 0 >= next_id) next_id = id + 1
+      inside = 1; ours = 0; block = $0 "\n"
+      next
+    }
+    !inside { fail() }
+    $0 == "    )," {
+      if (!ours) out = out block $0 "\n"
+      else if (!done) { out = out entry(id); done = 1 }
+      inside = 0
+      next
+    }
+    /^        [a-z_]+: ".*",$/ || /^        (normal|bright|dim): \($/ ||
+    /^        \),$/ || /^            [a-z]+: "#[0-9A-Fa-f]+",$/ {
+      if ($0 == ENVIRON["SCHEME_NAME"]) ours = 1
+      block = block $0 "\n"
+      next
+    }
+    { fail() }
+    END {
+      if (failed || (NR && !closed)) exit 3
+      if (!done) out = out entry(next_id + 0)
+      printf "{\n%s}", out
+    }
+  ' "${config}"
+}
+
 # Succeed if a Terminator config has `profile` under its [profiles] section
 terminatorProfileExists () {
   local config="${1}"
@@ -1208,6 +1256,80 @@ apply_contour() {
   prints ""
   prints "To use it, set it as the colors of your profile in ${CFGFILE}:"
   prints "    colors: \"${scheme_name}\""
+}
+
+# |
+# | Applying values on COSMIC Terminal
+# | ===========================================
+# COSMIC Terminal keeps one file per setting and reloads them when they change.
+# The dark and light modes have separate schemes; the theme is set on both, so
+# it shows whichever mode is active.
+apply_cosmic() {
+  local config_dir scheme_name body section offset color i mode
+  local names=(black red green yellow blue magenta cyan white)
+
+  config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/cosmic/com.system76.CosmicTerm/v1"
+  # Escaped as COSMIC does, to find the entry again after COSMIC rewrites it
+  scheme_name="$(sed "s/[\"'\\\\]/\\\\&/g" <<< "Gogh ${PROFILE_NAME}")"
+
+  # A single invalid color would make COSMIC reject the whole file
+  for color in BACKGROUND_COLOR FOREGROUND_COLOR CURSOR_COLOR COLOR_{01..16}; do
+    if [[ ! "${!color}" =~ ^#[[:xdigit:]]{6}$ ]]; then
+      printerr '\n%s\n' "Error: ${color} is not a #RRGGBB color: \"${!color}\"."
+      exit 1
+    fi
+  done
+
+  body="        name: \"${scheme_name}\",
+        foreground: \"${FOREGROUND_COLOR}\",
+        background: \"${BACKGROUND_COLOR}\",
+        cursor: \"${CURSOR_COLOR}\",
+        bright_foreground: \"${FOREGROUND_COLOR}\",
+        dim_foreground: \"${FOREGROUND_COLOR}\","
+  # Without the `dim` colors, COSMIC draws faint text in black
+  for section in normal bright dim; do
+    offset=1
+    [[ "${section}" == "bright" ]] && offset=9
+    body+=$'\n'"        ${section}: ("
+    for i in {0..7}; do
+      color="$(printf 'COLOR_%02d' "$((i + offset))")"
+      body+=$'\n'"            ${names[i]}: \"${!color}\","
+    done
+    body+=$'\n'"        ),"
+  done
+
+  prints "Adding the color scheme to COSMIC Terminal (${config_dir})..."
+
+  if ! mkdir -p "${config_dir}"; then
+    printerr '\n%s\n' "Error: Couldn't create ${config_dir}."
+    exit 1
+  fi
+
+  # Prepare every file before changing any. COSMIC ignores `.atomicwrite*`.
+  for mode in dark light; do
+    if ! setCosmicScheme "${config_dir}/color_schemes_${mode}" "${scheme_name}" "${body}" \
+         > "${config_dir}/.atomicwrite-gogh-schemes-${mode}" ||
+       ! printf '"%s"' "${scheme_name}" > "${config_dir}/.atomicwrite-gogh-theme-${mode}"; then
+      rm -f "${config_dir}"/.atomicwrite-gogh-*
+      printerr '\n%s\n' "Error: Couldn't add the scheme to ${config_dir}/color_schemes_${mode} safely, so nothing was changed."
+      exit 1
+    fi
+  done
+
+  for mode in dark light; do
+    # When applying several themes, only the first one backs up
+    if { [[ "${LOOP:-1}" -gt 1 ]] || backupConfig "${config_dir}/color_schemes_${mode}"; } &&
+       mv "${config_dir}/.atomicwrite-gogh-schemes-${mode}" "${config_dir}/color_schemes_${mode}" &&
+       mv "${config_dir}/.atomicwrite-gogh-theme-${mode}" "${config_dir}/syntax_theme_${mode}"; then
+      continue
+    fi
+    rm -f "${config_dir}"/.atomicwrite-gogh-*
+    printerr '\n%s\n' "Error: Couldn't update ${config_dir}."
+    exit 1
+  done
+
+  prints "Done - COSMIC Terminal reloads its configuration automatically"
+  prints "Profiles with their own color scheme keep it: choose \"Gogh ${PROFILE_NAME}\" there to change them"
 }
 
 # |
@@ -2205,6 +2327,10 @@ case "${TERMINAL}" in
     apply_contour
     ;;
 
+  cosmic-term )
+    apply_cosmic
+    ;;
+
   foot )
     apply_foot
     ;;
@@ -2260,6 +2386,7 @@ case "${TERMINAL}" in
     "   tilix"                                                \
     "   xfce4-terminal"                                       \
     "   contour"                                              \
+    "   cosmic-term (COSMIC Terminal)"                        \
     "   foot"                                                 \
     "   ghostty"                                              \
     "   kitty"                                                \
