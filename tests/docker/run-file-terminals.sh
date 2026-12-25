@@ -133,6 +133,13 @@ run_terminal "ghostty" "ghostty" \
   "/root/.config/ghostty/themes/Gogh Dracula" \
   "#21222C"
 
+# apply_zellij only registers the theme, whether or not a config.kdl exists;
+# the `theme` option is the user's to set.
+run_terminal "zellij" "zellij" \
+  "" \
+  "/root/.config/zellij/themes/Gogh Dracula.kdl" \
+  "#21222C"
+
 run_terminal "foot" "foot" \
   "" \
   "/root/.config/foot/foot.ini" \
