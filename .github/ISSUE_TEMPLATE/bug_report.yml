@@ -16,6 +16,7 @@ body:
       description: Which terminal is affected?
       options:
         - Alacritty
+        - Contour
         - Cygwin
         - Foot
         - Ghostty
@@ -34,6 +35,7 @@ body:
         - Tilix
         - Wezterm
         - XFCE4
+        - Zellij
         - Other (not listed)
         - Not terminal-specific
     validations:
