@@ -159,15 +159,15 @@ run_terminal "xterm" "xterm" \
 
 # For terminals whose user files must survive: check what's left of those after
 # applying two themes, one of them twice.
-# run_preserving <name> <terminal> <setup-shell-snippet> <check-shell-snippet>
+# run_preserving <name> <terminal> <setup-shell-snippet> <check-shell-snippet> [<themes>]
 run_preserving() {
-  local name="$1" terminal="$2" setup="$3" check="$4"
+  local name="$1" terminal="$2" setup="$3" check="$4" themes="${5-dracula nord dracula}"
 
   local script="
 set -e
 export HOME=/root TERMINAL=$terminal GOGH_NONINTERACTIVE=1 SCRIPT_PATH=/repo
 $setup
-for theme in dracula nord dracula; do bash /repo/installs/\$theme.sh || echo APPLY_FAILED; done
+for theme in $themes; do bash /repo/installs/\$theme.sh; done
 $check
 "
 
@@ -229,13 +229,16 @@ cmp /tmp/before \"\$(find . -name 'color_schemes_dark.*' | sort | head -n 1)\"
 [ -z \"\$(find . -name '.atomicwrite*')\" ]"
 
 # A file Gogh can't be sure to understand must be refused, not rewritten
-run_preserving "cosmic-term (unknown layout): refused and left alone" "cosmic-term" \
-  "$cosmic_setup
-sed -i '2i\    // a comment' color_schemes_dark
+for broken in "a comment:2i\    // a comment" "an unclosed section:/^        ),/d"; do
+  run_preserving "cosmic-term (${broken%%:*}): refused and left alone" "cosmic-term" \
+    "$cosmic_setup
+sed -i '${broken#*:}' color_schemes_dark
 cp color_schemes_dark /tmp/before" \
-  "bash /repo/installs/dracula.sh && exit 1
+    "bash /repo/installs/dracula.sh && exit 1
 cmp color_schemes_dark /tmp/before
-[ \"\$(ls -A)\" = color_schemes_dark ]"
+[ \"\$(ls -A)\" = color_schemes_dark ]" \
+    ""
+done
 
 run_terminal "foot" "foot" \
   "" \

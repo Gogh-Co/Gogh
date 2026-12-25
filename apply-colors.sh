@@ -618,18 +618,21 @@ setCosmicScheme () {
     !inside && /^    [0-9]+: \($/ {
       id = $1; sub(/:$/, "", id)
       if (id + 0 >= next_id) next_id = id + 1
-      inside = 1; ours = 0; block = $0 "\n"
+      inside = 1; section = ours = 0; block = $0 "\n"
       next
     }
     !inside { fail() }
     $0 == "    )," {
+      if (section) fail()
       if (!ours) out = out block $0 "\n"
       else if (!done) { out = out entry(id); done = 1 }
       inside = 0
       next
     }
-    /^        [a-z_]+: ".*",$/ || /^        (normal|bright|dim): \($/ ||
-    /^        \),$/ || /^            [a-z]+: "#[0-9A-Fa-f]+",$/ {
+    (!section && /^        [a-z_]+: ".*",$/) || (section && /^            [a-z]+: "#[0-9A-Fa-f]+",$/) ||
+    (!section && /^        (normal|bright|dim): \($/) || (section && /^        \),$/) {
+      if (/\($/) section = 1
+      if (/^        \)/) section = 0
       if ($0 == ENVIRON["SCHEME_NAME"]) ours = 1
       block = block $0 "\n"
       next
@@ -1265,12 +1268,15 @@ apply_contour() {
 # The dark and light modes have separate schemes; the theme is set on both, so
 # it shows whichever mode is active.
 apply_cosmic() {
-  local config_dir scheme_name body section offset color i mode
+  local config_dir scheme_name body section offset color i mode staging
   local names=(black red green yellow blue magenta cyan white)
 
   config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/cosmic/com.system76.CosmicTerm/v1"
   # Escaped as COSMIC does, to find the entry again after COSMIC rewrites it
-  scheme_name="$(sed "s/[\"'\\\\]/\\\\&/g" <<< "Gogh ${PROFILE_NAME}")"
+  scheme_name="Gogh ${PROFILE_NAME}"
+  scheme_name="${scheme_name//\\/\\\\}"
+  scheme_name="${scheme_name//\"/\\\"}"
+  scheme_name="${scheme_name//\'/\\\'}"
 
   # A single invalid color would make COSMIC reject the whole file
   for color in BACKGROUND_COLOR FOREGROUND_COLOR CURSOR_COLOR COLOR_{01..16}; do
@@ -1300,17 +1306,18 @@ apply_cosmic() {
 
   prints "Adding the color scheme to COSMIC Terminal (${config_dir})..."
 
-  if ! mkdir -p "${config_dir}"; then
-    printerr '\n%s\n' "Error: Couldn't create ${config_dir}."
+  # Prepare every file before changing any, in the same directory so that `mv`
+  # replaces them atomically. COSMIC ignores `.atomicwrite*`.
+  if ! mkdir -p "${config_dir}" || ! staging="$(mktemp -d "${config_dir}/.atomicwrite-gogh.XXXXXX")"; then
+    printerr '\n%s\n' "Error: Couldn't write to ${config_dir}."
     exit 1
   fi
 
-  # Prepare every file before changing any. COSMIC ignores `.atomicwrite*`.
   for mode in dark light; do
     if ! setCosmicScheme "${config_dir}/color_schemes_${mode}" "${scheme_name}" "${body}" \
-         > "${config_dir}/.atomicwrite-gogh-schemes-${mode}" ||
-       ! printf '"%s"' "${scheme_name}" > "${config_dir}/.atomicwrite-gogh-theme-${mode}"; then
-      rm -f "${config_dir}"/.atomicwrite-gogh-*
+         > "${staging}/color_schemes_${mode}" ||
+       ! printf '"%s"' "${scheme_name}" > "${staging}/syntax_theme_${mode}"; then
+      rm -rf "${staging}"
       printerr '\n%s\n' "Error: Couldn't add the scheme to ${config_dir}/color_schemes_${mode} safely, so nothing was changed."
       exit 1
     fi
@@ -1319,14 +1326,14 @@ apply_cosmic() {
   for mode in dark light; do
     # When applying several themes, only the first one backs up
     if { [[ "${LOOP:-1}" -gt 1 ]] || backupConfig "${config_dir}/color_schemes_${mode}"; } &&
-       mv "${config_dir}/.atomicwrite-gogh-schemes-${mode}" "${config_dir}/color_schemes_${mode}" &&
-       mv "${config_dir}/.atomicwrite-gogh-theme-${mode}" "${config_dir}/syntax_theme_${mode}"; then
+       mv "${staging}/color_schemes_${mode}" "${staging}/syntax_theme_${mode}" "${config_dir}/"; then
       continue
     fi
-    rm -f "${config_dir}"/.atomicwrite-gogh-*
+    rm -rf "${staging}"
     printerr '\n%s\n' "Error: Couldn't update ${config_dir}."
     exit 1
   done
+  rmdir "${staging}"
 
   prints "Done - COSMIC Terminal reloads its configuration automatically"
   prints "Profiles with their own color scheme keep it: choose \"Gogh ${PROFILE_NAME}\" there to change them"
@@ -2030,7 +2037,7 @@ apply_wezterm() {
 # one include line. Open windows don't reload resources: the current one is
 # recolored with escape sequences.
 apply_xterm() {
-  local theme_file include class config color i
+  local theme_file include class config color i separator
 
   theme_file="${XDG_CONFIG_HOME:-${HOME}/.config}/gogh/xterm.ad"
   include="#include \"${theme_file}\""
@@ -2057,12 +2064,10 @@ apply_xterm() {
 
   for config in "${HOME}/XTerm" "${HOME}/UXTerm"; do
     grep -qsxF "${include}" "${config}" && continue
-    if ! {
-      # Don't glue the include to a last line that has no newline
-      [[ -z "$(tail -c 1 "${config}" 2>/dev/null)" ]] || echo ""
-      echo "! Added by Gogh"
-      echo "${include}"
-    } >> "${config}"; then
+    # Don't glue the include to a last line that has no newline
+    separator=""
+    [[ -z "$(tail -c 1 "${config}" 2>/dev/null)" ]] || separator=$'\n'
+    if ! printf '%s! Added by Gogh\n%s\n' "${separator}" "${include}" >> "${config}"; then
       printerr '\n%s\n' "Error: Couldn't update ${config}."
       exit 1
     fi
