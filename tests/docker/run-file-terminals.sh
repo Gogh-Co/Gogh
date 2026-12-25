@@ -133,6 +133,13 @@ run_terminal "ghostty" "ghostty" \
   "/root/.config/ghostty/themes/Gogh Dracula" \
   "#21222C"
 
+# apply_contour only registers the color scheme, whether or not a contour.yml
+# exists; the profile that uses it is the user's to edit.
+run_terminal "contour" "contour" \
+  "" \
+  "/root/.config/contour/colorschemes/Gogh Dracula.yml" \
+  "#21222C"
+
 # apply_zellij only registers the theme, whether or not a config.kdl exists;
 # the `theme` option is the user's to set.
 run_terminal "zellij" "zellij" \
