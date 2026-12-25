@@ -17,6 +17,7 @@ body:
       options:
         - Alacritty
         - Contour
+        - COSMIC Terminal
         - Cygwin
         - Foot
         - Ghostty
@@ -35,6 +36,7 @@ body:
         - Tilix
         - Wezterm
         - XFCE4
+        - xterm
         - Zellij
         - Other (not listed)
         - Not terminal-specific

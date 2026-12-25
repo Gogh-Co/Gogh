@@ -595,6 +595,57 @@ addAlacrittyImport () {
   ' "${config}"
 }
 
+# Print a COSMIC Terminal color scheme map with the scheme `name` set to `body`
+# (its RON fields), replacing the entry of that name or adding one with the next
+# free id. Every other entry is copied as it is. Exits 3 on anything but the
+# exact layout COSMIC itself writes: the map holds all the user's schemes, and
+# COSMIC drops them if it can't parse the file.
+setCosmicScheme () {
+  local config="${1}"
+  local name="${2}"
+  local body="${3}"
+
+  [[ -s "${config}" ]] || config=/dev/null
+
+  # Through the environment because `awk -v` would process backslashes
+  SCHEME_NAME="        name: \"${name}\"," SCHEME_BODY="${body}" awk '
+    function fail() { failed = 1; exit 3 }
+    function entry(id) { return "    " id ": (\n" ENVIRON["SCHEME_BODY"] "\n    ),\n" }
+    NR == 1 && $0 == "{}" { closed = 1; next }
+    NR == 1 { if ($0 != "{") fail(); next }
+    closed { fail() }
+    !inside && $0 == "}" { closed = 1; next }
+    !inside && /^    [0-9]+: \($/ {
+      id = $1; sub(/:$/, "", id)
+      if (id + 0 >= next_id) next_id = id + 1
+      inside = 1; section = ours = 0; block = $0 "\n"
+      next
+    }
+    !inside { fail() }
+    $0 == "    )," {
+      if (section) fail()
+      if (!ours) out = out block $0 "\n"
+      else if (!done) { out = out entry(id); done = 1 }
+      inside = 0
+      next
+    }
+    (!section && /^        [a-z_]+: ".*",$/) || (section && /^            [a-z]+: "#[0-9A-Fa-f]+",$/) ||
+    (!section && /^        (normal|bright|dim): \($/) || (section && /^        \),$/) {
+      if (/\($/) section = 1
+      if (/^        \)/) section = 0
+      if ($0 == ENVIRON["SCHEME_NAME"]) ours = 1
+      block = block $0 "\n"
+      next
+    }
+    { fail() }
+    END {
+      if (failed || (NR && !closed)) exit 3
+      if (!done) out = out entry(next_id + 0)
+      printf "{\n%s}", out
+    }
+  ' "${config}"
+}
+
 # Succeed if a Terminator config has `profile` under its [profiles] section
 terminatorProfileExists () {
   local config="${1}"
@@ -1208,6 +1259,84 @@ apply_contour() {
   prints ""
   prints "To use it, set it as the colors of your profile in ${CFGFILE}:"
   prints "    colors: \"${scheme_name}\""
+}
+
+# |
+# | Applying values on COSMIC Terminal
+# | ===========================================
+# COSMIC Terminal keeps one file per setting and reloads them when they change.
+# The dark and light modes have separate schemes; the theme is set on both, so
+# it shows whichever mode is active.
+apply_cosmic() {
+  local config_dir scheme_name body section offset color i mode staging
+  local names=(black red green yellow blue magenta cyan white)
+
+  config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/cosmic/com.system76.CosmicTerm/v1"
+  # Escaped as COSMIC does, to find the entry again after COSMIC rewrites it
+  scheme_name="Gogh ${PROFILE_NAME}"
+  scheme_name="${scheme_name//\\/\\\\}"
+  scheme_name="${scheme_name//\"/\\\"}"
+  scheme_name="${scheme_name//\'/\\\'}"
+
+  # A single invalid color would make COSMIC reject the whole file
+  for color in BACKGROUND_COLOR FOREGROUND_COLOR CURSOR_COLOR COLOR_{01..16}; do
+    if [[ ! "${!color}" =~ ^#[[:xdigit:]]{6}$ ]]; then
+      printerr '\n%s\n' "Error: ${color} is not a #RRGGBB color: \"${!color}\"."
+      exit 1
+    fi
+  done
+
+  body="        name: \"${scheme_name}\",
+        foreground: \"${FOREGROUND_COLOR}\",
+        background: \"${BACKGROUND_COLOR}\",
+        cursor: \"${CURSOR_COLOR}\",
+        bright_foreground: \"${FOREGROUND_COLOR}\",
+        dim_foreground: \"${FOREGROUND_COLOR}\","
+  # Without the `dim` colors, COSMIC draws faint text in black
+  for section in normal bright dim; do
+    offset=1
+    [[ "${section}" == "bright" ]] && offset=9
+    body+=$'\n'"        ${section}: ("
+    for i in {0..7}; do
+      color="$(printf 'COLOR_%02d' "$((i + offset))")"
+      body+=$'\n'"            ${names[i]}: \"${!color}\","
+    done
+    body+=$'\n'"        ),"
+  done
+
+  prints "Adding the color scheme to COSMIC Terminal (${config_dir})..."
+
+  # Prepare every file before changing any, in the same directory so that `mv`
+  # replaces them atomically. COSMIC ignores `.atomicwrite*`.
+  if ! mkdir -p "${config_dir}" || ! staging="$(mktemp -d "${config_dir}/.atomicwrite-gogh.XXXXXX")"; then
+    printerr '\n%s\n' "Error: Couldn't write to ${config_dir}."
+    exit 1
+  fi
+
+  for mode in dark light; do
+    if ! setCosmicScheme "${config_dir}/color_schemes_${mode}" "${scheme_name}" "${body}" \
+         > "${staging}/color_schemes_${mode}" ||
+       ! printf '"%s"' "${scheme_name}" > "${staging}/syntax_theme_${mode}"; then
+      rm -rf "${staging}"
+      printerr '\n%s\n' "Error: Couldn't add the scheme to ${config_dir}/color_schemes_${mode} safely, so nothing was changed."
+      exit 1
+    fi
+  done
+
+  for mode in dark light; do
+    # When applying several themes, only the first one backs up
+    if { [[ "${LOOP:-1}" -gt 1 ]] || backupConfig "${config_dir}/color_schemes_${mode}"; } &&
+       mv "${staging}/color_schemes_${mode}" "${staging}/syntax_theme_${mode}" "${config_dir}/"; then
+      continue
+    fi
+    rm -rf "${staging}"
+    printerr '\n%s\n' "Error: Couldn't update ${config_dir}."
+    exit 1
+  done
+  rmdir "${staging}"
+
+  prints "Done - COSMIC Terminal reloads its configuration automatically"
+  prints "Profiles with their own color scheme keep it: choose \"Gogh ${PROFILE_NAME}\" there to change them"
 }
 
 # |
@@ -1848,9 +1977,8 @@ apply_termux() {
 # |
 # | Applying values on WezTerm using dynamic color escape sequences
 # | ===========================================
-apply_wezterm() {
-  prints "Applying Wezterm color theme using dynamic color escape sequences..."
-
+# Print the escape sequences that recolor the terminal reading them
+printColorSequences () {
   # Build the color palette escape sequence
   # Format: \033]4;0;color0;1;color1;...;15;color15\007
   local palette_seq="\\033]4"
@@ -1889,9 +2017,68 @@ apply_wezterm() {
 
   # Set cursor color (escape sequence 12)
   printf '\033]12;%s\007' "${CURSOR_COLOR}"
+}
+
+apply_wezterm() {
+  prints "Applying Wezterm color theme using dynamic color escape sequences..."
+
+  printColorSequences
 
   prints "Done - Wezterm colors have been applied dynamically."
   prints "Theme: ${PROFILE_NAME}"
+}
+
+# |
+# | Applying values on xterm
+# | ===========================================
+# xterm reads its X resources from ~/XTerm by itself (~/UXTerm when started as
+# uxterm), unlike ~/.Xresources, which only works once something loads it with
+# `xrdb`. The theme goes into its own file, so the user's resources only get
+# one include line. Open windows don't reload resources: the current one is
+# recolored with escape sequences.
+apply_xterm() {
+  local theme_file include class config color i separator
+
+  theme_file="${XDG_CONFIG_HOME:-${HOME}/.config}/gogh/xterm.ad"
+  include="#include \"${theme_file}\""
+
+  prints "Writing xterm color theme file (${theme_file})..."
+
+  if ! mkdir -p "$(dirname "${theme_file}")" || ! {
+    echo "! Color theme: ${PROFILE_NAME}"
+    echo "! Auto-generated by Gogh (https://Gogh-Co.github.io/Gogh/)"
+    for class in XTerm UXTerm; do
+      echo ""
+      echo "${class}*VT100*background: ${BACKGROUND_COLOR}"
+      echo "${class}*VT100*foreground: ${FOREGROUND_COLOR}"
+      echo "${class}*VT100*cursorColor: ${CURSOR_COLOR}"
+      for i in {0..15}; do
+        color="$(printf 'COLOR_%02d' "$((i + 1))")"
+        echo "${class}*VT100*color${i}: ${!color}"
+      done
+    done
+  } > "${theme_file}"; then
+    printerr '\n%s\n' "Error: Couldn't write ${theme_file}."
+    exit 1
+  fi
+
+  for config in "${HOME}/XTerm" "${HOME}/UXTerm"; do
+    grep -qsxF "${include}" "${config}" && continue
+    # Don't glue the include to a last line that has no newline
+    separator=""
+    [[ -z "$(tail -c 1 "${config}" 2>/dev/null)" ]] || separator=$'\n'
+    if ! printf '%s! Added by Gogh\n%s\n' "${separator}" "${include}" >> "${config}"; then
+      printerr '\n%s\n' "Error: Couldn't update ${config}."
+      exit 1
+    fi
+    prints "Updated ${config} to include the theme"
+  done
+
+  # Straight to the terminal: installs/*.sh discard stdout when
+  # GOGH_NONINTERACTIVE is set. Without a terminal there's nothing to recolor.
+  { printColorSequences > /dev/tty; } 2>/dev/null || true
+
+  prints "Done - new xterm windows will use the theme too"
 }
 
 # |
@@ -2145,6 +2332,10 @@ case "${TERMINAL}" in
     apply_contour
     ;;
 
+  cosmic-term )
+    apply_cosmic
+    ;;
+
   foot )
     apply_foot
     ;;
@@ -2177,6 +2368,10 @@ case "${TERMINAL}" in
     apply_wezterm
     ;;
 
+  xterm )
+    apply_xterm
+    ;;
+
   zellij )
     apply_zellij
     ;;
@@ -2196,6 +2391,7 @@ case "${TERMINAL}" in
     "   tilix"                                                \
     "   xfce4-terminal"                                       \
     "   contour"                                              \
+    "   cosmic-term (COSMIC Terminal)"                        \
     "   foot"                                                 \
     "   ghostty"                                              \
     "   kitty"                                                \
@@ -2205,6 +2401,7 @@ case "${TERMINAL}" in
     "   terminator"                                           \
     "   termux"                                               \
     "   wezterm"                                              \
+    "   xterm"                                                \
     "   zellij"                                               \
     ""                                                        \
     "If you believe you have received this message in error," \

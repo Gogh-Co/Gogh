@@ -152,6 +152,94 @@ run_terminal "zellij" "zellij" \
   "/root/.config/zellij/themes/Gogh Dracula.kdl" \
   "#21222C"
 
+run_terminal "xterm" "xterm" \
+  "" \
+  "/root/.config/gogh/xterm.ad" \
+  "#21222C"
+
+# For terminals whose user files must survive: check what's left of those after
+# applying two themes, one of them twice.
+# run_preserving <name> <terminal> <setup-shell-snippet> <check-shell-snippet> [<themes>]
+run_preserving() {
+  local name="$1" terminal="$2" setup="$3" check="$4" themes="${5-dracula nord dracula}"
+
+  local script="
+set -e
+export HOME=/root TERMINAL=$terminal GOGH_NONINTERACTIVE=1 SCRIPT_PATH=/repo
+$setup
+for theme in $themes; do bash /repo/installs/\$theme.sh; done
+$check
+"
+
+  local out
+  if out="$(docker run --rm -v "$REPO_ROOT:/repo:ro" gogh-test-file bash -c "$script" 2>&1)"; then
+    pass "$name"
+  else
+    fail "$name" "$(echo "$out" | tail -c 500)"
+  fi
+}
+
+# The user's last line has no newline: the include must not be glued to it
+run_preserving "xterm (existing resources): kept, theme included once" "xterm" \
+  "printf 'XTerm*faceSize: 12' > ~/XTerm" \
+  "grep -qx 'XTerm\*faceSize: 12' ~/XTerm
+[ \"\$(grep -cx '#include \"/root/.config/gogh/xterm.ad\"' ~/XTerm)\" = 1 ]
+[ \"\$(grep -cx '#include \"/root/.config/gogh/xterm.ad\"' ~/UXTerm)\" = 1 ]"
+
+cosmic_dir=/root/.config/cosmic/com.system76.CosmicTerm/v1
+
+run_terminal "cosmic-term" "cosmic-term" \
+  "" \
+  "$cosmic_dir/color_schemes_dark" \
+  "#21222C"
+
+# The layout COSMIC Terminal writes. The user's own Dracula must stay apart
+# from Gogh's, and the other scheme has a name that needs escaping.
+cosmic_setup="mkdir -p $cosmic_dir && cd $cosmic_dir
+cat > color_schemes_dark <<'EOF'
+{
+    0: (
+        name: \"Dracula\",
+        background: \"#010203\",
+        normal: (
+            black: \"#040506\",
+        ),
+    ),
+    7: (
+        name: \"it\\'s \\\"mine\\\"\",
+        foreground: \"#0A0B0C\",
+    ),
+}
+EOF
+cp color_schemes_dark /tmp/before"
+
+# Dracula is applied again after Nord, so it has to keep id 8
+run_preserving "cosmic-term (existing schemes): kept, no duplicates, Dracula selected" "cosmic-term" \
+  "$cosmic_setup" \
+  "head -n 12 color_schemes_dark | cmp - <(head -n 12 /tmp/before)
+diff <(grep -E '^    [0-9]+:|^        name:' color_schemes_dark | tail -n 4 | tr -d ' ') - <<'EOF'
+8:(
+name:\"GoghDracula\",
+9:(
+name:\"GoghNord\",
+EOF
+grep -qx '\"Gogh Dracula\"' syntax_theme_dark
+grep -qx '\"Gogh Dracula\"' syntax_theme_light
+cmp /tmp/before \"\$(find . -name 'color_schemes_dark.*' | sort | head -n 1)\"
+[ -z \"\$(find . -name '.atomicwrite*')\" ]"
+
+# A file Gogh can't be sure to understand must be refused, not rewritten
+for broken in "a comment:2i\    // a comment" "an unclosed section:/^        ),/d"; do
+  run_preserving "cosmic-term (${broken%%:*}): refused and left alone" "cosmic-term" \
+    "$cosmic_setup
+sed -i '${broken#*:}' color_schemes_dark
+cp color_schemes_dark /tmp/before" \
+    "bash /repo/installs/dracula.sh && exit 1
+cmp color_schemes_dark /tmp/before
+[ \"\$(ls -A)\" = color_schemes_dark ]" \
+    ""
+done
+
 run_terminal "foot" "foot" \
   "" \
   "/root/.config/foot/foot.ini" \
