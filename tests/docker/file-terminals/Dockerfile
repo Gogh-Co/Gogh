@@ -10,5 +10,5 @@
 FROM ubuntu:24.04
 RUN apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
     xfce4-terminal konsole foot kitty kmscon \
-    bash coreutils \
+    bash coreutils bsdutils \
     --no-install-recommends

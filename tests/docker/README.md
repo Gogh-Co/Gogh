@@ -48,16 +48,15 @@ terminal's config file.
   config it creates on first launch; the from-scratch case is what caught
   the Terminator bug
   below. xterm and COSMIC Terminal are also checked over existing user
-  resources and color schemes, which must survive. COSMIC Terminal, Contour,
+  resources and color schemes, which must survive. Wezterm is
+  detected from the environment and recolored through a pseudo-terminal. COSMIC Terminal, Contour,
   Zellij and Ghostty aren't Ubuntu 24.04 apt packages, but their apply
   functions only write files, so they're testable without them.
 
 ### Not covered, and why
 
-- **Wezterm** -- applies colors via *runtime* OSC escape sequences, no
-  config file at all. Nothing to assert against without a live PTY
-  reading them; at most this could check the generated escape sequence
-  *string* matches what's expected, without Wezterm installed.
+- **How a terminal reacts to escape sequences** -- Wezterm and xterm are
+  recolored with OSC sequences. The suite checks that they're sent, not what the terminal does with them.
 - **Pantheon/elementary terminal** -- gsettings-based, but its schema
   isn't realistically installable outside actual elementary OS.
 - **iTerm2 (`apply_darwin`)** -- macOS-only, can't run under Linux Docker

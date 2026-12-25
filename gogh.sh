@@ -1644,14 +1644,14 @@ if [[ -z "${TERMINAL:-}" ]]; then
   # | Check for the terminal name (depending on OS)
   # | ===========================================
   OS="$(uname)"
-  if [[ "${TERM:-}" = "xterm-ghostty" ]] || [[ "${TERM_PROGRAM:-}" = "ghostty" ]]; then
+  if [[ "${TERM:-}" = "xterm-kitty" ]]; then
+    TERMINAL="kitty"
+  elif [[ "${TERM:-}" = "xterm-ghostty" ]] || [[ "${TERM_PROGRAM:-}" = "ghostty" ]]; then
     TERMINAL="ghostty"
   elif [[ "$OS" = "Darwin" ]]; then
     TERMINAL="${TERM_PROGRAM:-}"
   elif [[ "${OS#CYGWIN}" != "${OS}" ]]; then
     TERMINAL="mintty"
-  elif [[ "${TERM:-}" = "xterm-kitty" ]]; then
-    TERMINAL="kitty"
   elif [[ "${TERM:-}" = "linux" ]]; then
     TERMINAL="linux"
   elif [[ "${HOME:-}" = *com.termux* ]]; then
@@ -1675,6 +1675,23 @@ if [[ -z "${TERMINAL:-}" ]]; then
       TERMINAL="$(ps -o comm= -p "$pid")" || true
     done
   fi
+
+  # |
+  # | Terminals known by the environment of their shells
+  # | ===========================================
+  # Other terminals opened from those shells inherit it, so one that was
+  # already recognised above wins.
+  case "${TERMINAL}" in
+    alacritty|contour|cosmic-term|foot|ghostty|gnome-terminal*|guake|\
+    io.elementary.t*|kitty|kmscon|konsole|linux|mate-terminal|pantheon-terminal|\
+    terminator|termux|tilix|xfce4-terminal|xterm|zellij )
+      ;;
+    * )
+      if [[ "${TERM_PROGRAM:-}" = "WezTerm" ]]; then
+        TERMINAL="wezterm"
+      fi
+      ;;
+  esac
 fi
 
 

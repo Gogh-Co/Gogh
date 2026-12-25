@@ -240,6 +240,36 @@ cmp color_schemes_dark /tmp/before
     ""
 done
 
+# Wezterm is detected from the environment, so TERMINAL is left
+# empty and the theme goes through gogh.sh, which has its own copy of the
+# detection. `script` provides the terminal that gets recolored; what Gogh
+# sends to it ends up in /tmp/tty.
+apply_on_tty="script -qec 'bash /repo/gogh.sh dracula' /tmp/tty >/dev/null"
+recolored="grep -qF ']11;#282A36' /tmp/tty"
+
+# GOGH_NONINTERACTIVE discards stdout, which the colors used to be sent to
+run_preserving "wezterm: detected and recolored" "" \
+  "export TERM=xterm-256color TERM_PROGRAM=WezTerm; $apply_on_tty" \
+  "$recolored" \
+  ""
+
+run_preserving "wezterm (no terminal): fails instead of reporting success" "wezterm" \
+  "" \
+  "setsid bash /repo/installs/dracula.sh && exit 1; true" \
+  ""
+
+# Terminals opened from a shell of another one inherit its environment. The
+# copy of bash gives the parent process the name of the real terminal.
+for from in TERM_PROGRAM=WezTerm; do
+  for script in gogh.sh installs/dracula.sh; do
+    [ "$script" = gogh.sh ] && args=dracula || args=
+    run_preserving "alacritty opened with $from ($script): still detected as alacritty" "" \
+      "cp /bin/bash /tmp/alacritty; export TERM=xterm-256color $from; /tmp/alacritty -c 'bash /repo/$script $args; exit'" \
+      "grep -q 282A36 ~/.config/alacritty/gogh.toml" \
+      ""
+  done
+done
+
 run_terminal "foot" "foot" \
   "" \
   "/root/.config/foot/foot.ini" \

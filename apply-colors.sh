@@ -100,8 +100,6 @@ if [[ -z "${TERMINAL:-}" ]]; then
   OS="$(uname)"
   if [[ "$TERM" = "xterm-kitty" ]]; then
     TERMINAL="kitty"
-  elif [[ "$TERM_PROGRAM" = "WezTerm" ]]; then
-    TERMINAL="wezterm"
   elif [[ "$TERM" = "xterm-ghostty" ]] || [[ "$TERM_PROGRAM" = "ghostty" ]]; then
     TERMINAL="ghostty"
   elif [[ "$OS" = "Darwin" ]]; then
@@ -131,6 +129,23 @@ if [[ -z "${TERMINAL:-}" ]]; then
       TERMINAL="$(ps -o comm= -p "$pid")"
     done
   fi
+
+  # |
+  # | Terminals known by the environment of their shells
+  # | ===========================================
+  # Other terminals opened from those shells inherit it, so one that was
+  # already recognised above wins.
+  case "${TERMINAL}" in
+    alacritty|contour|cosmic-term|foot|ghostty|gnome-terminal*|guake|\
+    io.elementary.t*|kitty|kmscon|konsole|linux|mate-terminal|pantheon-terminal|\
+    terminator|termux|tilix|xfce4-terminal|xterm|zellij )
+      ;;
+    * )
+      if [[ "${TERM_PROGRAM:-}" = "WezTerm" ]]; then
+        TERMINAL="wezterm"
+      fi
+      ;;
+  esac
 fi
 
 # |
@@ -2019,10 +2034,19 @@ printColorSequences () {
   printf '\033]12;%s\007' "${CURSOR_COLOR}"
 }
 
+# Straight to the terminal: installs/*.sh discard stdout when
+# GOGH_NONINTERACTIVE is set. Fails when there's no terminal to recolor.
+recolorTerminal () {
+  { printColorSequences > /dev/tty; } 2>/dev/null
+}
+
 apply_wezterm() {
   prints "Applying Wezterm color theme using dynamic color escape sequences..."
 
-  printColorSequences
+  if ! recolorTerminal; then
+    printerr '\n%s\n' "Error: There's no terminal to recolor. Run Gogh inside Wezterm."
+    exit 1
+  fi
 
   prints "Done - Wezterm colors have been applied dynamically."
   prints "Theme: ${PROFILE_NAME}"
@@ -2074,9 +2098,7 @@ apply_xterm() {
     prints "Updated ${config} to include the theme"
   done
 
-  # Straight to the terminal: installs/*.sh discard stdout when
-  # GOGH_NONINTERACTIVE is set. Without a terminal there's nothing to recolor.
-  { printColorSequences > /dev/tty; } 2>/dev/null || true
+  recolorTerminal || true
 
   prints "Done - new xterm windows will use the theme too"
 }
