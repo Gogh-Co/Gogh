@@ -2126,6 +2126,10 @@ apply_vscode() {
   if recolorTerminal; then
     prints "Done - this terminal has the theme until you close it"
     prints ""
+  elif [[ -n "${GOGH_NONINTERACTIVE+yes}" ]]; then
+    # The settings below aren't printed either, so nothing would be left
+    printerr '\n%s\n' "Error: There's no terminal to recolor. Run Gogh inside VS Code's terminal."
+    exit 1
   fi
   prints "To use it in every VS Code terminal, run \"Preferences: Open User Settings (JSON)\" from the"
   prints "Command Palette and paste this right after the first {. If workbench.colorCustomizations is"

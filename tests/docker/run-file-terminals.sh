@@ -253,10 +253,12 @@ run_preserving "wezterm: detected and recolored" "" \
   "$recolored" \
   ""
 
-run_preserving "wezterm (no terminal): fails instead of reporting success" "wezterm" \
-  "" \
-  "setsid bash /repo/installs/dracula.sh && exit 1; true" \
-  ""
+for terminal in wezterm vscode; do
+  run_preserving "$terminal (no terminal): fails instead of reporting success" "$terminal" \
+    "" \
+    "setsid -w bash /repo/installs/dracula.sh && exit 1; true" \
+    ""
+done
 
 run_preserving "vscode: detected, recolored and settings printed as JSON" "" \
   "unset GOGH_NONINTERACTIVE; export TERM=xterm-256color TERM_PROGRAM=vscode; $apply_on_tty" \
