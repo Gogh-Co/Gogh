@@ -240,6 +240,98 @@ cmp color_schemes_dark /tmp/before
     ""
 done
 
+# The terminals below are detected from the environment, so TERMINAL is left
+# empty and the theme goes through gogh.sh, which has its own copy of the
+# detection. `script` provides the terminal that gets recolored; what Gogh
+# sends to it ends up in /tmp/tty.
+apply_on_tty="script -qec 'bash /repo/gogh.sh dracula' /tmp/tty >/dev/null"
+recolored="grep -qF ']11;#282A36' /tmp/tty"
+
+# GOGH_NONINTERACTIVE discards stdout, which the colors used to be sent to
+run_preserving "wezterm: detected and recolored" "" \
+  "export TERM=xterm-256color TERM_PROGRAM=WezTerm; $apply_on_tty" \
+  "$recolored" \
+  ""
+
+for terminal in wezterm vscode; do
+  run_preserving "$terminal (no terminal): fails instead of reporting success" "$terminal" \
+    "" \
+    "setsid -w bash /repo/installs/dracula.sh && exit 1; true" \
+    ""
+done
+
+run_preserving "vscode: detected, recolored and settings printed as JSON" "" \
+  "unset GOGH_NONINTERACTIVE; export TERM=xterm-256color TERM_PROGRAM=vscode; $apply_on_tty" \
+  "$recolored
+{ echo '{'; tr -d '\r' < /tmp/tty | sed -n '/^\"workbench.colorCustomizations/,/^},/p' | sed '\$s/,//' | sed 'N;\$!P;\$!D;s/,\n}/\n}/'; echo '}'; } > /tmp/settings.json
+python3 -c 'import json; c = json.load(open(\"/tmp/settings.json\"))[\"workbench.colorCustomizations\"]
+assert len(c) == 19 and c[\"terminal.ansiBlack\"] == \"#21222C\" and c[\"terminal.ansiBrightWhite\"] == \"#FFFFFF\", c'" \
+  ""
+
+# Terminals opened from a shell of another one inherit its environment. The
+# copy of bash gives the parent process the name of the real terminal.
+for from in TERM_PROGRAM=vscode TERM_PROGRAM=WezTerm TERM_PROGRAM=BlackBox WT_SESSION=x; do
+  for script in gogh.sh installs/dracula.sh; do
+    [ "$script" = gogh.sh ] && args=dracula || args=
+    run_preserving "alacritty opened with $from ($script): still detected as alacritty" "" \
+      "cp /bin/bash /tmp/alacritty; export TERM=xterm-256color $from; /tmp/alacritty -c 'bash /repo/$script $args; exit'" \
+      "grep -q 282A36 ~/.config/alacritty/gogh.toml" \
+      ""
+  done
+done
+
+# Stands in for gsettings (GS) and for the Flatpak's: logs how it was called
+fake_settings="mkdir -p /tmp/bin && printf '#!/bin/sh\necho \"\$0 \$*\" >> /tmp/calls\n' | tee /tmp/bin/gsettings > /tmp/bin/flatpak
+chmod +x /tmp/bin/* && export PATH=/tmp/bin:\$PATH TERM=xterm-256color"
+check_scheme="python3 -c 'import json, sys; s = json.load(open(sys.argv[1]))
+assert s[\"name\"] == \"Gogh Dracula\" and len(s[\"palette\"]) == 16 and s[\"background-color\"] == \"#282A36\", s'"
+
+run_preserving "blackbox: scheme written and selected" "" \
+  "$fake_settings; export TERMINAL=blackbox-termin; $apply_on_tty" \
+  "$check_scheme '/root/.local/share/blackbox/schemes/Gogh Dracula.json'
+grep -qx \"/tmp/bin/gsettings set com.raggesilver.BlackBox theme-dark 'Gogh Dracula'\" /tmp/calls
+grep -qx \"/tmp/bin/gsettings set com.raggesilver.BlackBox theme-light 'Gogh Dracula'\" /tmp/calls
+$recolored" \
+  ""
+
+flatpak_schemes=/root/.var/app/com.raggesilver.BlackBox/data/blackbox/schemes
+run_preserving "blackbox (Flatpak): detected, scheme written and selected in the sandbox" "" \
+  "$fake_settings; export TERM_PROGRAM=BlackBox BLACKBOX_THEMES_DIR=$flatpak_schemes; $apply_on_tty" \
+  "$check_scheme '$flatpak_schemes/Gogh Dracula.json'
+grep -qx \"/tmp/bin/flatpak run --command=gsettings com.raggesilver.BlackBox set com.raggesilver.BlackBox theme-dark 'Gogh Dracula'\" /tmp/calls" \
+  ""
+
+# Windows itself can't run here: these stand in for the programs that say where
+# %LOCALAPPDATA% is, with a user name that needs the right encoding.
+appdata="/mnt/c/Users/José/AppData/Local"
+fragments="$appdata/Microsoft/Windows Terminal/Fragments/Gogh"
+windows_env="mkdir -p /tmp/bin '$appdata'; export PATH=/tmp/bin:\$PATH TERM=xterm-256color WT_SESSION=x"
+fake_wsl="printf '#!/bin/sh\nprintf \"C:\\\\\\\\Users\\\\\\\\José\\\\\\\\AppData\\\\\\\\Local\\\\r\\\\n\" | iconv -f UTF-8 -t UTF-16LE\n' > /tmp/bin/cmd.exe
+printf '#!/bin/sh\n[ \"\$2\" = \"C:\\\\\\\\Users\\\\\\\\José\\\\\\\\AppData\\\\\\\\Local\" ] && echo \"$appdata\"\n' > /tmp/bin/wslpath
+chmod +x /tmp/bin/*"
+fake_cygpath="printf '#!/bin/sh\necho \"$appdata\"\n' > /tmp/bin/cygpath; chmod +x /tmp/bin/*"
+guid=2c4de342-38b7-51cf-b940-2309a097f518
+check_fragments="python3 -c 'import json, sys; d = sys.argv[1] + \"/\"
+s, = json.load(open(d + \"Gogh Dracula.json\"))[\"schemes\"]
+assert s[\"name\"] == \"Gogh Dracula\" and len(s) == 20 and s[\"purple\"] == \"#FF79C6\" and s[\"brightWhite\"] == \"#FFFFFF\", s
+p, = json.load(open(d + \"profile-$guid.json\"))[\"profiles\"]
+assert p == {\"updates\": \"{$guid}\", \"colorScheme\": \"Gogh Dracula\"}, p' '$fragments'"
+
+run_preserving "windows-terminal (WSL): detected, fragments written" "" \
+  "$windows_env WT_PROFILE_ID='{$guid}'; $fake_wsl; $apply_on_tty" \
+  "$check_fragments; $recolored" \
+  ""
+
+run_preserving "windows-terminal (Git Bash, Cygwin): detected, fragments written" "" \
+  "$windows_env WT_PROFILE_ID='{$guid}'; $fake_cygpath; $apply_on_tty" \
+  "$check_fragments" \
+  ""
+
+run_preserving "windows-terminal (WSL without Windows programs): fails" "windows-terminal" \
+  "" \
+  "bash /repo/installs/dracula.sh && exit 1; true" \
+  ""
+
 run_terminal "foot" "foot" \
   "" \
   "/root/.config/foot/foot.ini" \
