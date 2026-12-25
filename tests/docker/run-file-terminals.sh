@@ -152,6 +152,40 @@ run_terminal "zellij" "zellij" \
   "/root/.config/zellij/themes/Gogh Dracula.kdl" \
   "#21222C"
 
+run_terminal "xterm" "xterm" \
+  "" \
+  "/root/.config/gogh/xterm.ad" \
+  "#21222C"
+
+# For terminals whose user files must survive: check what's left of those after
+# applying two themes, one of them twice.
+# run_preserving <name> <terminal> <setup-shell-snippet> <check-shell-snippet>
+run_preserving() {
+  local name="$1" terminal="$2" setup="$3" check="$4"
+
+  local script="
+set -e
+export HOME=/root TERMINAL=$terminal GOGH_NONINTERACTIVE=1 SCRIPT_PATH=/repo
+$setup
+for theme in dracula nord dracula; do bash /repo/installs/\$theme.sh || echo APPLY_FAILED; done
+$check
+"
+
+  local out
+  if out="$(docker run --rm -v "$REPO_ROOT:/repo:ro" gogh-test-file bash -c "$script" 2>&1)"; then
+    pass "$name"
+  else
+    fail "$name" "$(echo "$out" | tail -c 500)"
+  fi
+}
+
+# The user's last line has no newline: the include must not be glued to it
+run_preserving "xterm (existing resources): kept, theme included once" "xterm" \
+  "printf 'XTerm*faceSize: 12' > ~/XTerm" \
+  "grep -qx 'XTerm\*faceSize: 12' ~/XTerm
+[ \"\$(grep -cx '#include \"/root/.config/gogh/xterm.ad\"' ~/XTerm)\" = 1 ]
+[ \"\$(grep -cx '#include \"/root/.config/gogh/xterm.ad\"' ~/UXTerm)\" = 1 ]"
+
 run_terminal "foot" "foot" \
   "" \
   "/root/.config/foot/foot.ini" \
