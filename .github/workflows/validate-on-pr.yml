@@ -31,7 +31,7 @@ env:
 
 jobs:
   validate-colors:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: 🏅 Checkout code
         uses: actions/checkout@v7
@@ -69,7 +69,7 @@ jobs:
         run: python tools/validate/validate_pr.py /tmp/changed_files.txt "${{ github.event.pull_request.base.sha }}"
 
   shell-validation:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: 🏅 Checkout code
         uses: actions/checkout@v7
@@ -91,8 +91,8 @@ jobs:
       - name: 🏅 ShellCheck
         run: shellcheck gogh.sh apply-colors.sh
 
-      # Install a pinned bats-core release directly -- the Ubuntu 22.04 apt
-      # package is bats 1.2.1, which predates BATS_TEST_TMPDIR (it silently
+      # Install a pinned bats-core release directly -- the apt package depends
+      # on the runner's Ubuntu, and old ones predate BATS_TEST_TMPDIR (it silently
       # expands empty, turning "${BATS_TEST_TMPDIR}/foo.XXXXXX" into
       # "/foo.XXXXXX" and failing every test that uses it with a
       # permission-denied mktemp/mkfifo error at the filesystem root).

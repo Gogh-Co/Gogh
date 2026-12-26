@@ -65,7 +65,7 @@ env:
 
 jobs:
   preview:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: write        # push the images to the pr-previews branch
       pull-requests: write   # create / edit the preview comment
