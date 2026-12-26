@@ -30,7 +30,7 @@ jobs:
             <link rel="canonical" href="https://gogh.website/">
             <meta name="robots" content="noindex">
             <script>
-              const page = location.pathname.replace(/^\/Gogh\/?/i, "").replace(/^wcag\b/, "wcsg");
+              const page = location.pathname.replace(/^\/Gogh\/?/i, "");
               location.replace("https://gogh.website/" + page + location.search + location.hash);
             </script>
             <noscript><meta http-equiv="refresh" content="0; url=https://gogh.website/"></noscript>

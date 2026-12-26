@@ -250,7 +250,7 @@ The raw files above aren't rate-limited this way — no token needed for those.
 
 ## 👀 WCAG - Accessibility Contrast
 
-- **[Web](https://gogh.website/wcsg)** — the WCAG contrast report.
+- **[Web](https://gogh.website/wcag)** — the WCAG contrast report.
 - **wcag**: https://raw.githubusercontent.com/Gogh-Co/Gogh/master/data/wcag.json
 - **wcag min**: https://raw.githubusercontent.com/Gogh-Co/Gogh/master/data/wcag-min.json
 - **[More information](https://webaim.org/resources/contrastchecker/)** — WebAIM's contrast checker.
