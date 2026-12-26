@@ -26,7 +26,7 @@ CS0=$(tput sgr 0 || true)
 # exits. Invoked indirectly via `trap ... EXIT` below.
 # shellcheck disable=SC2329
 GLOBAL_VAR_CLEANUP(){
-  echo "Cleanup up..."
+  echo "Cleaning up..."
   [[ -n "$(command -v TILIX_TMP_CLEANUP)" ]] && TILIX_TMP_CLEANUP
   [[ -n "$(command -v APPLY_SCRIPT_TMP_CLEANUP)" ]] && APPLY_SCRIPT_TMP_CLEANUP
   unset PROFILE_NAME
@@ -1516,7 +1516,8 @@ if [[ $# -gt 0 ]]; then
     ARG_UPPER=$(echo "${ARG}" | tr '[:lower:]' '[:upper:]')
 
     if [[ "${ARG_UPPER}" = "ALL" ]]; then
-      mapfile -t OPTION < <(seq 1 "${ARRAYLENGTH}")
+      # Not `mapfile`: macOS ships Bash 3.2, which doesn't have it
+      read -r -a OPTION <<< "$(seq -s ' ' 1 "${ARRAYLENGTH}")"
       break
     elif [[ "${ARG}" =~ ^[0-9]+$ ]]; then
       echo -e "${C1} ~ INVALID OPTION: '${ARG}' ~${CR}" >&2
@@ -1627,8 +1628,11 @@ if [[ ${#OPTION[@]} -eq 0 ]]; then
 
   # Automatically generate options if the user opts for all themes
   if [[ "$(echo "${OPTION[0]:-}" | tr '[:lower:]' '[:upper:]')" == ALL ]]; then
-    mapfile -t OPTION < <(seq 1 "${ARRAYLENGTH}")
+    read -r -a OPTION <<< "$(seq -s ' ' 1 "${ARRAYLENGTH}")"
   fi
+
+  # ENTER without options
+  [[ ${#OPTION[@]} -gt 0 ]] || exit 0
 fi
 
 
