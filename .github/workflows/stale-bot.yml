@@ -3,8 +3,8 @@
 # Policy from https://github.com/Gogh-Co/Gogh/issues/545:
 # - Regular issues: flagged "needs-confirmation" after 365 days of inactivity,
 #   never auto-closed for inactivity alone. New activity clears the flag.
-# - Issues labeled "Needs More Info": may be closed after 45 days if the
-#   requested info never arrives.
+# - Issues labeled "needs-more-info": reminded after 38 days of inactivity,
+#   closed 7 days later (45 in all) if the requested info never arrives.
 # - Pull requests: marked stale after 120 days, closed after 30 more.
 
 name: "🤖 - Stale bot (issues & PRs)"
@@ -42,7 +42,7 @@ jobs:
           close-pr-message: |
             🤖 Closing this pull request due to inactivity.
 
-          exempt-issue-labels: "wontfix,duplicate,Needs More Info,inactive"
+          exempt-issue-labels: "wontfix,duplicate,needs-more-info,inactive"
           exempt-pr-labels: "wontfix,duplicate"
 
           exempt-all-milestones: true
@@ -54,14 +54,16 @@ jobs:
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
 
-          only-issue-labels: "Needs More Info"
-          days-before-issue-stale: 45
-          days-before-issue-close: 0
+          only-issue-labels: "needs-more-info"
+          days-before-issue-stale: 38
+          days-before-issue-close: 7
           close-issue-reason: "not_planned"
-          stale-issue-label: "Needs More Info"
+          # Not "needs-more-info" itself: the action takes any issue that has
+          # this label as already stale, and skips the 38 days.
+          stale-issue-label: "stale"
           stale-issue-message: |
-            🤖 This issue is waiting on more information and has had no activity for 45 days.
-            It will be closed if the requested information isn't provided -- feel free to comment anytime, and it can be reopened once the missing details are available.
+            🤖 This issue is waiting on more information and has had no activity for 38 days.
+            It will be closed in 7 days if the requested information isn't provided -- feel free to comment anytime, and it can be reopened once the missing details are available.
           close-issue-message: |
             🤖 Closing due to 45 days of inactivity while waiting for more information. Feel free to reopen or comment if those details become available.
 

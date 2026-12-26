@@ -22,9 +22,9 @@ better — a pull request are all welcome, no matter how old the issue is.
 
 ## Exception: issues waiting on more information
 
-Issues labeled `Needs More Info` are a special case. If the requested
+Issues labeled `needs-more-info` are a special case. If the requested
 information from the original reporter never arrives, the issue may be
-closed after 45 days of inactivity. This keeps the tracker usable without
+closed after 45 days of inactivity, with a reminder a week before. This keeps the tracker usable without
 leaving unreproducible reports open indefinitely.
 
 ## Pull requests
