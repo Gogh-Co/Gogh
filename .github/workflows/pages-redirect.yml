@@ -4,7 +4,8 @@ name: "🚀 - Deploy Pages redirect stub"
 
 # The website now lives at gogh.website (served from Gogh-Co/gogh-website).
 # This repo's GitHub Pages site (gogh-co.github.io/Gogh) is kept alive only
-# to redirect visitors who still land on the old default URL.
+# to redirect visitors who still land on the old default URL, or on an old
+# address inside it: Pages serves 404.html for those.
 
 on:
   push:
@@ -28,14 +29,18 @@ jobs:
             <title>Gogh has moved</title>
             <link rel="canonical" href="https://gogh.website/">
             <meta name="robots" content="noindex">
-            <meta http-equiv="refresh" content="0; url=https://gogh.website/">
-            <script>location.replace("https://gogh.website/");</script>
+            <script>
+              const page = location.pathname.replace(/^\/Gogh\/?/i, "").replace(/^wcag\b/, "wcsg");
+              location.replace("https://gogh.website/" + page + location.search + location.hash);
+            </script>
+            <noscript><meta http-equiv="refresh" content="0; url=https://gogh.website/"></noscript>
           </head>
           <body>
             <p>This site has moved to <a href="https://gogh.website/">gogh.website</a>.</p>
           </body>
           </html>
           HTML
+          cp dist/index.html dist/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

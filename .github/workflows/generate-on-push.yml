@@ -9,12 +9,20 @@ on:
     paths:
       - 'themes/**'
 
+# One run at a time: they all push to the same branch.
+concurrency:
+  group: generate-${{ github.ref }}
+
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     steps:
       - name: 🏅 Checkout code
         uses: actions/checkout@v7
+        with:
+          # The latest commit, not the one that triggered this run: a run that
+          # waited for another one has to start from what that one pushed.
+          ref: ${{ github.ref_name }}
 
       - name: 🏅 Set up Python
         uses: actions/setup-python@v7
@@ -74,19 +82,6 @@ jobs:
             echo "tag_exists=false" >> $GITHUB_ENV
           fi
 
-      # Same release actions/create-release@v1 made (archived, and stuck on
-      # Node 12): tag the commit that triggered this run.
-      - name: 🏅 Create Release
-        if: env.tag_exists != 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TOTAL_FILES: ${{ env.total_files }}
-        run: |
-          gh release create "v${TOTAL_FILES}" \
-            --target "${GITHUB_SHA}" \
-            --title "Themes ${TOTAL_FILES}" \
-            --notes "Release with ${TOTAL_FILES} files in the 'themes' directory."
-
       - name: 🏅 Commit and push changes
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
@@ -99,4 +94,24 @@ jobs:
           git add .
           SUBJECT=$(printf '%s\n' "$TRIGGER_MESSAGE" | head -n1)
           git commit -m "chore(data) 🤖 : regenerate for \"${SUBJECT}\"" -m "Source commit: ${TRIGGER_SHA:0:7}"
-          git push
+          # Someone may have pushed in the meantime: retry on top of it.
+          for attempt in 1 2 3 4 5; do
+            if git push; then exit 0; fi
+            sleep $((attempt * 3))
+            git pull --rebase
+          done
+          echo "::error::Couldn't push the generated files after 5 attempts."
+          exit 1
+
+      # After the push, so the tag has the files generated above. It used to
+      # point to the commit before them, without the newest installers.
+      - name: 🏅 Create Release
+        if: env.tag_exists != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TOTAL_FILES: ${{ env.total_files }}
+        run: |
+          gh release create "v${TOTAL_FILES}" \
+            --target "$(git rev-parse HEAD)" \
+            --title "Themes ${TOTAL_FILES}" \
+            --notes "Release with ${TOTAL_FILES} files in the 'themes' directory."

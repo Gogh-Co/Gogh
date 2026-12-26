@@ -187,7 +187,7 @@ Here are some terminals that Gogh is supported with:
 | Kitty                          | [Web](https://sw.kovidgoyal.net/kitty/)                     | [`apply_kitty()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1531)                                                                                            | ✅                            |
 | kmscon                         | [Web](https://github.com/dvdhrm/kmscon)                     | [`apply_kmscon()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1587)                                                                                           | ✅                            |
 | Konsole                        | [Web](https://konsole.kde.org/)                             | [`apply_konsole()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1617)                                                                                          | ✅                            |
-| linux (Linux virtual terminal) | [Web](https://man7.org/linux/man-pages/man4/console.4.html) | [`apply_linux_vt()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1978)                                                                                        | ✅                            |
+| linux (Linux virtual terminal) | [Web](https://man7.org/linux/man-pages/man4/console_codes.4.html) | [`apply_linux_vt()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1978)                                                                                        | ✅                            |
 | Mate                           | [Web](https://github.com/mate-desktop/mate-terminal)        | [`apply_gtk()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1706)                                                                                              | ✅                            |
 | Mintty                         | [Web](https://mintty.github.io/)                            | [`apply_cygwin()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1031)                                                                                           | ✅                            |
 | Pantheon / Elementary          | [Web](https://github.com/elementary/terminal)               | [`apply_elementary()`](https://github.com/Gogh-Co/Gogh/blob/master/apply-colors.sh#L1009)                                                                                       |                              |
@@ -250,7 +250,7 @@ The raw files above aren't rate-limited this way — no token needed for those.
 
 ## 👀 WCAG - Accessibility Contrast
 
-- **[Web](https://gogh-co.github.io/Gogh/wcag)** — the WCAG contrast report.
+- **[Web](https://gogh.website/wcsg)** — the WCAG contrast report.
 - **wcag**: https://raw.githubusercontent.com/Gogh-Co/Gogh/master/data/wcag.json
 - **wcag min**: https://raw.githubusercontent.com/Gogh-Co/Gogh/master/data/wcag-min.json
 - **[More information](https://webaim.org/resources/contrastchecker/)** — WebAIM's contrast checker.

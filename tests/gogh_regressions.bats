@@ -80,3 +80,41 @@ setup() {
 
   [ "$status" -ne 0 ]
 }
+
+# A copy of gogh.sh with two themes whose installers only print their name
+gogh_with_two_themes() {
+  local dir="${BATS_TEST_TMPDIR}/gogh_two"
+  mkdir -p "${dir}/installs"
+  awk '/^declare -a THEMES=\(/ { print "THEMES=(one.sh two.sh)"; skip = 1 }
+       !skip { print }
+       /^\)/ { skip = 0 }' "$GOGH" > "${dir}/gogh.sh"
+  touch "${dir}/apply-colors.sh"
+  echo 'echo "applied one"' > "${dir}/installs/one.sh"
+  echo 'echo "applied two"' > "${dir}/installs/two.sh"
+  echo "${dir}/gogh.sh"
+}
+
+@test "ALL applies every theme, as an argument and in the menu" {
+  local gogh
+  gogh="$(gogh_with_two_themes)"
+
+  run env TERMINAL=foot bash "$gogh" ALL
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"applied one"*"applied two"* ]]
+
+  run env TERMINAL=foot COLUMNS=40 bash "$gogh" <<< "ALL"
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"applied one"*"applied two"* ]]
+}
+
+@test "ENTER without options exits cleanly and applies nothing" {
+  run env TERMINAL=foot COLUMNS=40 bash "$(gogh_with_two_themes)" <<< ""
+  [ "$status" -eq 0 ]
+  [[ "$output" != *"applied"* ]]
+  [[ "$output" != *"unbound variable"* ]]
+}
+
+@test "gogh.sh doesn't use what Bash 3.2 (macOS) lacks" {
+  run grep -nE '\b(mapfile|readarray)\b *-|(declare|local) -[A-Za-z]*A|\$\{[^}]*(,,|\^\^)\}' "$GOGH"
+  [ "$status" -eq 1 ]
+}
