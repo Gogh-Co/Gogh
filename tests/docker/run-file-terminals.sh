@@ -337,6 +337,13 @@ run_terminal "foot" "foot" \
   "/root/.config/foot/foot.ini" \
   "21222C"
 
+# The usual foot.ini: a copy of the packaged one, with every color commented out
+run_preserving "foot (packaged foot.ini): theme applied, accepted by foot" "foot" \
+  "mkdir -p ~/.config/foot && cp /etc/xdg/foot/foot.ini ~/.config/foot/" \
+  "foot --check-config
+[ \"\$(grep -cx 'background=282A36' ~/.config/foot/foot.ini)\" = 1 ]
+[ \"\$(grep -c '^bright7=' ~/.config/foot/foot.ini)\" = 1 ]"
+
 # .profile only has metadata (name, parent, which colorscheme to use) --
 # the actual colors live in the separate .colorscheme file, as decimal RGB
 # (no spaces): #21222C = 33,34,44.

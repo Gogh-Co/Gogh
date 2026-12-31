@@ -242,34 +242,11 @@ case "${TERMINAL}" in
   foot )
     CFGFILE="${HOME}/.config/foot/foot.ini"
     if [[ ! -f "${CFGFILE}" ]]; then
-      mkdir --parents "$(dirname "${CFGFILE}")"
-      # Create a new config for the user if it does not exist, using the
-      # colors section of foot's default config file.
-      {
-        echo "[colors]"
-        echo "background=242424"
-        echo "foreground=ffffff"
-
-        echo "# Normal/regular colors (color palette 0-7)"
-        echo "regular0=242424  # black"
-        echo "regular1=f62b5a  # red"
-        echo "regular2=47b413  # green"
-        echo "regular3=e3c401  # yellow"
-        echo "regular4=24acd4  # blue"
-        echo "regular5=f2affd  # magenta"
-        echo "regular6=13c299  # cyan"
-        echo "regular7=e6e6e6  # white"
-
-        echo "# Bright colors (color palette 8-15)"
-        echo "bright0=616161   # bright black"
-        echo "bright1=ff4d51   # bright red"
-        echo "bright2=35d450   # bright green"
-        echo "bright3=e9e836   # bright yellow"
-        echo "bright4=5dc5f8   # bright blue"
-        echo "bright5=feabf2   # bright magenta"
-        echo "bright6=24dfc4   # bright cyan"
-        echo "bright7=ffffff   # bright white"
-      } > "${CFGFILE}"
+      # foot runs fine without a config file, so create an empty one to patch
+      if ! mkdir -p "$(dirname "${CFGFILE}")" || ! touch "${CFGFILE}"; then
+        printerr '\n%s\n' "Error: Couldn't create a configuration file for foot at ${CFGFILE}."
+        exit 1
+      fi
     fi
     ;;
 
@@ -472,12 +449,53 @@ updateKmsconConfig () {
   fi
 }
 
+# Print a foot config with the theme in the color section that foot starts with.
+# Colors that are already set are replaced, the missing ones are added. With
+# `renamed` set, the old names of the color sections and themes are updated.
 updateFootConfig () {
-  local config="${1}"
-  local  color="${2}"
-  local   name="${3}"
+  local config="${1}" renamed="${2}" colors="${3}"
 
-  sed -i -r -e "s/^${name}=.*/${name}=${color/\#/}/g" "${config}"
+  awk -v renamed="${renamed}" -v colors="${colors}" '
+    BEGIN {
+      section = "main"
+      dark = renamed ? "colors-dark" : "colors"
+      light = renamed ? "colors-light" : "colors2"
+      active = dark
+    }
+    renamed && /^[[:space:]]*\[colors2?\]/ {
+      if (!sub(/colors2/, light)) sub(/colors/, dark)
+    }
+    /^[[:space:]]*\[/ {
+      section = $0
+      gsub(/^[[:space:]]*\[|\].*$/, "", section)
+      if (!(section in header)) header[section] = NR
+    }
+    section == "main" && /^[[:space:]]*initial-color-theme[[:space:]]*=/ {
+      if (renamed && !sub(/=[[:space:]]*2/, "=light")) sub(/=[[:space:]]*1/, "=dark")
+      active = ($0 ~ (renamed ? "=[[:space:]]*light" : "=[[:space:]]*2")) ? light : dark
+    }
+    {
+      line[NR] = $0
+      section_of[NR] = section
+    }
+    END {
+      n = split(colors, color, " ")
+      for (i = 1; i <= n; i++) {
+        name = color[i]
+        sub(/=.*/, "", name)
+        found = 0
+        for (j = 1; j <= NR; j++)
+          if (section_of[j] == active && line[j] ~ ("^[[:space:]]*" name "[[:space:]]*=")) {
+            line[j] = color[i]
+            found = 1
+          }
+        if (!found) missing = missing "\n" color[i]
+      }
+      if (active in header) line[header[active]] = line[header[active]] missing
+      for (i = 1; i <= NR; i++) print line[i]
+      if (!(active in header)) print (NR ? "\n" : "") "[" active "]" missing
+    }
+  ' "${config}"
 }
 
 updateTermuxConfig() {
@@ -1419,29 +1437,45 @@ apply_blackbox() {
 # |
 # | Applying values on foot
 # | ===========================================
+# foot 1.26 renamed the [colors] and [colors2] sections to [colors-dark] and
+# [colors-light]. 1.28 rejects the old names, and older versions the new ones.
 apply_foot() {
+  local renamed=1 version colors i color new_config
+
+  version="$(foot --version 2>/dev/null || true)"
+  if [[ "${version}" =~ ([0-9]+)\.([0-9]+) ]] &&
+     (( BASH_REMATCH[1] == 1 && BASH_REMATCH[2] < 26 )); then
+    renamed=0
+  fi
+
   prints "Patching foot configuration file (${CFGFILE}) with new colors..."
 
-  updateFootConfig "$CFGFILE" "$COLOR_01" "regular0"
-  updateFootConfig "$CFGFILE" "$COLOR_02" "regular1"
-  updateFootConfig "$CFGFILE" "$COLOR_03" "regular2"
-  updateFootConfig "$CFGFILE" "$COLOR_04" "regular3"
-  updateFootConfig "$CFGFILE" "$COLOR_05" "regular4"
-  updateFootConfig "$CFGFILE" "$COLOR_06" "regular5"
-  updateFootConfig "$CFGFILE" "$COLOR_07" "regular6"
-  updateFootConfig "$CFGFILE" "$COLOR_08" "regular7"
+  colors="background=${BACKGROUND_COLOR} foreground=${FOREGROUND_COLOR}"
+  for i in {0..7}; do
+    color="$(printf 'COLOR_%02d' "$((i + 1))")"
+    colors+=" regular${i}=${!color}"
+  done
+  for i in {0..7}; do
+    color="$(printf 'COLOR_%02d' "$((i + 9))")"
+    colors+=" bright${i}=${!color}"
+  done
 
-  updateFootConfig "$CFGFILE" "$COLOR_09" "bright0"
-  updateFootConfig "$CFGFILE" "$COLOR_10" "bright1"
-  updateFootConfig "$CFGFILE" "$COLOR_11" "bright2"
-  updateFootConfig "$CFGFILE" "$COLOR_12" "bright3"
-  updateFootConfig "$CFGFILE" "$COLOR_13" "bright4"
-  updateFootConfig "$CFGFILE" "$COLOR_14" "bright5"
-  updateFootConfig "$CFGFILE" "$COLOR_15" "bright6"
-  updateFootConfig "$CFGFILE" "$COLOR_16" "bright7"
+  if ! new_config="$(mktemp -t gogh.foot.XXXXXX)" ||
+     ! updateFootConfig "${CFGFILE}" "${renamed}" "${colors//\#/}" > "${new_config}"; then
+    printerr '\n%s\n' "Error: Couldn't read ${CFGFILE}."
+    exit 1
+  fi
 
-  updateFootConfig "$CFGFILE" "$BACKGROUND_COLOR" "background"
-  updateFootConfig "$CFGFILE" "$FOREGROUND_COLOR" "foreground"
+  if ! cmp -s "${CFGFILE}" "${new_config}"; then
+    # When applying several themes, only the first one backs up
+    if ! { [[ "${LOOP:-1}" -gt 1 ]] || backupConfig "${CFGFILE}"; } ||
+       ! cat "${new_config}" > "${CFGFILE}"; then
+      rm -f "${new_config}"
+      printerr '\n%s\n' "Error: Couldn't update ${CFGFILE}."
+      exit 1
+    fi
+  fi
+  rm -f "${new_config}"
 
   prints "Done - please reopen your foot terminal to see the changes"
 }
