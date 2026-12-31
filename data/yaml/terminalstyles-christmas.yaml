@@ -1,0 +1,26 @@
+name: TerminalStyles Christmas
+author: fcreme (https://github.com/fcreme/TerminalStyles)
+author_name: fcreme
+author_url: https://github.com/fcreme/TerminalStyles
+variant: dark
+color_01: '#0C1A36'
+color_02: '#FF3B3B'
+color_03: '#4AE06A'
+color_04: '#FFD23A'
+color_05: '#3BA0FF'
+color_06: '#FF6FD0'
+color_07: '#9DB2D4'
+color_08: '#E6EDF3'
+color_09: '#2C4A80'
+color_10: '#FF7A7A'
+color_11: '#8CF0A0'
+color_12: '#FFF4B0'
+color_13: '#80C4FF'
+color_14: '#FFA8E6'
+color_15: '#D8E4F4'
+color_16: '#FFFFFF'
+background: '#050A16'
+foreground: '#E6EDF3'
+cursor: '#FFD23A'
+hash: ee3ac8571f905787324323d124502a357f598246096dd6ddd8ce5ff1a5da8f6f
+hash_bg: 2b8ddfae0bcc971951bfc113fc77fc84635bebe4a818c707f55ef0630dcd497e

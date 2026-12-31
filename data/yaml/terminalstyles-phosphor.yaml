@@ -1,0 +1,26 @@
+name: TerminalStyles Phosphor
+author: fcreme (https://github.com/fcreme/TerminalStyles)
+author_name: fcreme
+author_url: https://github.com/fcreme/TerminalStyles
+variant: dark
+color_01: '#020D02'
+color_02: '#B37400'
+color_03: '#1FAA3F'
+color_04: '#C28F00'
+color_05: '#2F9E5F'
+color_06: '#3AA86F'
+color_07: '#24B06A'
+color_08: '#8FDC9B'
+color_09: '#2F6B3A'
+color_10: '#FFB000'
+color_11: '#33FF5E'
+color_12: '#FFC733'
+color_13: '#5FD98F'
+color_14: '#72E0A2'
+color_15: '#4CE6A0'
+color_16: '#D6FFE0'
+background: '#020D02'
+foreground: '#33FF5E'
+cursor: '#FFB000'
+hash: 8097e8a5ad09cf089751435cd43fb0825de9af86bbfe2f4b61f0554e6449fa6d
+hash_bg: 4a72c510df78ebfaeb251afc41196af4d9066b5373a070efc0407b6bdccbb5e1

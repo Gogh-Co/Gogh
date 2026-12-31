@@ -29534,6 +29534,162 @@
   cursor: '#D8FFE6'
   hash: cc403f90c5024dc4bdedb91ac3467b7521021a1bc5a98592d74ca4aa7f90b013
   hash_bg: 80bd8d105a107e6c2409f7944c88e517060dc50cd2fdbfa03b57e2472e173179
+- name: TerminalStyles Christmas
+  author: fcreme (https://github.com/fcreme/TerminalStyles)
+  author_name: fcreme
+  author_url: https://github.com/fcreme/TerminalStyles
+  variant: dark
+  color_01: '#0C1A36'
+  color_02: '#FF3B3B'
+  color_03: '#4AE06A'
+  color_04: '#FFD23A'
+  color_05: '#3BA0FF'
+  color_06: '#FF6FD0'
+  color_07: '#9DB2D4'
+  color_08: '#E6EDF3'
+  color_09: '#2C4A80'
+  color_10: '#FF7A7A'
+  color_11: '#8CF0A0'
+  color_12: '#FFF4B0'
+  color_13: '#80C4FF'
+  color_14: '#FFA8E6'
+  color_15: '#D8E4F4'
+  color_16: '#FFFFFF'
+  background: '#050A16'
+  foreground: '#E6EDF3'
+  cursor: '#FFD23A'
+  hash: ee3ac8571f905787324323d124502a357f598246096dd6ddd8ce5ff1a5da8f6f
+  hash_bg: 2b8ddfae0bcc971951bfc113fc77fc84635bebe4a818c707f55ef0630dcd497e
+- name: TerminalStyles Golden Forest
+  author: fcreme (https://github.com/fcreme/TerminalStyles)
+  author_name: fcreme
+  author_url: https://github.com/fcreme/TerminalStyles
+  variant: dark
+  color_01: '#1A1F0D'
+  color_02: '#A85A2A'
+  color_03: '#7A8F3E'
+  color_04: '#D4A017'
+  color_05: '#566743'
+  color_06: '#8B6F3A'
+  color_07: '#A9B87C'
+  color_08: '#E8D68A'
+  color_09: '#3D4429'
+  color_10: '#D4825C'
+  color_11: '#A8BF66'
+  color_12: '#F4C948'
+  color_13: '#7A8A5E'
+  color_14: '#B8966A'
+  color_15: '#C8D4A0'
+  color_16: '#F5E8B8'
+  background: '#0D1108'
+  foreground: '#E8C873'
+  cursor: '#FFB938'
+  hash: f8005411a48463bbf8dcc4e1745342fd2c0e01a67fdef343d3c2944c0dc701b4
+  hash_bg: 1771021753cadf95507b4efef7748d0d60077a78616c6de19d06b902d3dd1abf
+- name: TerminalStyles Octopus
+  author: fcreme (https://github.com/fcreme/TerminalStyles)
+  author_name: fcreme
+  author_url: https://github.com/fcreme/TerminalStyles
+  variant: dark
+  color_01: '#06223E'
+  color_02: '#E8503A'
+  color_03: '#5AA84E'
+  color_04: '#F8A060'
+  color_05: '#2A90C0'
+  color_06: '#C84AA0'
+  color_07: '#8AD0E4'
+  color_08: '#FFE0CC'
+  color_09: '#4A7894'
+  color_10: '#FF7A5A'
+  color_11: '#8AD07A'
+  color_12: '#FFC890'
+  color_13: '#6AB8E0'
+  color_14: '#E05A7A'
+  color_15: '#E0F8FF'
+  color_16: '#FFF4DC'
+  background: '#030C18'
+  foreground: '#FFE0CC'
+  cursor: '#F8A060'
+  hash: 0fbe0b64453d45749cf06f265c2604b0dfd1fd097118e3862024fd342a0d684e
+  hash_bg: e075802806bee5960ffe1f3d95c1d26dd1de76bb02ad6535f96a0a4116c45b0c
+- name: TerminalStyles Phosphor
+  author: fcreme (https://github.com/fcreme/TerminalStyles)
+  author_name: fcreme
+  author_url: https://github.com/fcreme/TerminalStyles
+  variant: dark
+  color_01: '#020D02'
+  color_02: '#B37400'
+  color_03: '#1FAA3F'
+  color_04: '#C28F00'
+  color_05: '#2F9E5F'
+  color_06: '#3AA86F'
+  color_07: '#24B06A'
+  color_08: '#8FDC9B'
+  color_09: '#2F6B3A'
+  color_10: '#FFB000'
+  color_11: '#33FF5E'
+  color_12: '#FFC733'
+  color_13: '#5FD98F'
+  color_14: '#72E0A2'
+  color_15: '#4CE6A0'
+  color_16: '#D6FFE0'
+  background: '#020D02'
+  foreground: '#33FF5E'
+  cursor: '#FFB000'
+  hash: 8097e8a5ad09cf089751435cd43fb0825de9af86bbfe2f4b61f0554e6449fa6d
+  hash_bg: 4a72c510df78ebfaeb251afc41196af4d9066b5373a070efc0407b6bdccbb5e1
+- name: TerminalStyles Skyline
+  author: fcreme (https://github.com/fcreme/TerminalStyles)
+  author_name: fcreme
+  author_url: https://github.com/fcreme/TerminalStyles
+  variant: dark
+  color_01: '#0C0030'
+  color_02: '#D02A63'
+  color_03: '#2FBD6B'
+  color_04: '#B89A84'
+  color_05: '#0071FF'
+  color_06: '#9440AB'
+  color_07: '#0095C8'
+  color_08: '#B8C8F8'
+  color_09: '#5F6BB0'
+  color_10: '#FF2E7A'
+  color_11: '#42FF8E'
+  color_12: '#D7B7A1'
+  color_13: '#0095FF'
+  color_14: '#BD57D7'
+  color_15: '#00BCFF'
+  color_16: '#E8ECFF'
+  background: '#130047'
+  foreground: '#E8ECFF'
+  cursor: '#42FF8E'
+  hash: 8c8cc5ae4f05964dd3219e1d9a8a8fb8834eb621e6fd1a9be3327dc9bcb6b715
+  hash_bg: 512f5194c920e4f0726b9747b3f845786ce582ab4cc8750572599f59d5de99d3
+- name: TerminalStyles Sober
+  author: fcreme (https://github.com/fcreme/TerminalStyles)
+  author_name: fcreme
+  author_url: https://github.com/fcreme/TerminalStyles
+  variant: dark
+  color_01: '#0A0A0A'
+  color_02: '#A85050'
+  color_03: '#6E8E6E'
+  color_04: '#A89878'
+  color_05: '#7A9999'
+  color_06: '#8A7A8A'
+  color_07: '#8A9B9B'
+  color_08: '#D5D5D5'
+  color_09: '#4A4A4A'
+  color_10: '#C87878'
+  color_11: '#8EAE8E'
+  color_12: '#C8B898'
+  color_13: '#9AB8B8'
+  color_14: '#AA9AAA'
+  color_15: '#A8B9B9'
+  color_16: '#F0F0F0'
+  background: '#0A0A0A'
+  foreground: '#D5D5D5'
+  cursor: '#D5D5D5'
+  hash: 642182455ee3ed93b86bf4b03ec35a468aa8558577b606c2c27e6d9013e3e1dc
+  hash_bg: 328c0ac9bcb539f8023a5d5d54c82c788f71b73d4206b2664b4e2746a669a360
 - name: Terminix Dark
   author: ''
   author_name: ''

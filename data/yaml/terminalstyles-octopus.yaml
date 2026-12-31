@@ -1,0 +1,26 @@
+name: TerminalStyles Octopus
+author: fcreme (https://github.com/fcreme/TerminalStyles)
+author_name: fcreme
+author_url: https://github.com/fcreme/TerminalStyles
+variant: dark
+color_01: '#06223E'
+color_02: '#E8503A'
+color_03: '#5AA84E'
+color_04: '#F8A060'
+color_05: '#2A90C0'
+color_06: '#C84AA0'
+color_07: '#8AD0E4'
+color_08: '#FFE0CC'
+color_09: '#4A7894'
+color_10: '#FF7A5A'
+color_11: '#8AD07A'
+color_12: '#FFC890'
+color_13: '#6AB8E0'
+color_14: '#E05A7A'
+color_15: '#E0F8FF'
+color_16: '#FFF4DC'
+background: '#030C18'
+foreground: '#FFE0CC'
+cursor: '#F8A060'
+hash: 0fbe0b64453d45749cf06f265c2604b0dfd1fd097118e3862024fd342a0d684e
+hash_bg: e075802806bee5960ffe1f3d95c1d26dd1de76bb02ad6535f96a0a4116c45b0c
